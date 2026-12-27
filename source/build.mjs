@@ -1,9 +1,10 @@
 // Builds the guide's pages from source/pages. Run it with: node source/build.mjs
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
-const downloadAddress = 'https://github.com/Evident-Dev/grm-releases/releases/latest';
+const downloadAddress = 'https://github.com/Evident-Dev/grm-releases/releases';
 
 // In the order they're read
 const names = [
@@ -12,6 +13,13 @@ const names = [
 ];
 
 const read = path => fs.readFileSync(new URL(path, root), 'utf8');
+
+// Changes the address when the file changes, so browsers never pair a new page with an old saved file
+const versioned = path => `${path}?version=${createHash('sha256').update(read(path).replaceAll('\r\n', '\n')).digest('hex').slice(0, 10)}`;
+const styleAddress = versioned('style.css');
+const themeAddress = versioned('theme.js');
+const guideAddress = versioned('guide.js');
+
 const pages = names.map(name => {
   const html = read(`source/pages/${name}.html`);
   return {
@@ -64,8 +72,8 @@ pages.forEach((page, index) => {
 <title>${index ? `${page.title} · ` : ''}GRM User Guide</title>
 <meta name="description" content="How to install and use GRM, a free desktop git client.">
 <link rel="icon" href="images/icon.png">
-<script src="theme.js"></script>
-<link rel="stylesheet" href="style.css">
+<script src="${themeAddress}"></script>
+<link rel="stylesheet" href="${styleAddress}">
 </head>
 <body>
 <aside class="side">
@@ -88,7 +96,7 @@ pages.forEach((page, index) => {
 ${contentHtml(page)}</article>
 ${stepsHtml(index)}
 </main>
-<script src="guide.js"></script>
+<script src="${guideAddress}"></script>
 </body>
 </html>
 `);
