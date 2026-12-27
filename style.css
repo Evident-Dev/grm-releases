@@ -39,6 +39,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 .contents li a:hover { background: var(--soft); }
 .contents li ul { margin-bottom: 6px; }
 .contents li li a { padding-left: 22px; color: var(--muted); }
+.contents .is-tab { padding-left: 14px; }
 .contents a[aria-current] { color: var(--accent); background: var(--soft); }
 .contents a[aria-current="page"] { font-weight: 600; }
 .side-buttons { display: flex; gap: 10px; padding: 14px 16px; border-top: 1px solid var(--border); }

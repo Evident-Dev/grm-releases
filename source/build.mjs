@@ -6,10 +6,13 @@ import { fileURLToPath } from 'node:url';
 const root = new URL('../', import.meta.url);
 const downloadAddress = 'https://github.com/Evident-Dev/grm-releases/releases';
 
+// These show in the contents only while one of them, or the page they belong to, is open
+const tabNames = ['issues', 'pull-requests', 'actions', 'projects', 'wiki', 'repository-settings', 'other-tabs'];
+
 // In the order they're read
 const names = [
   'index', 'signing-in', 'repositories', 'repository-window', 'changes-and-commits', 'undo', 'push-and-pull', 'branches', 'graph-and-history',
-  'conflicts', 'stashes', 'fixing-history', 'tags-remotes-folders', 'git-flow', 'github-and-forgejo', 'preferences', 'keyboard-shortcuts', 'help'
+  'conflicts', 'stashes', 'fixing-history', 'tags-remotes-folders', 'git-flow', 'github-and-forgejo', ...tabNames, 'preferences', 'keyboard-shortcuts', 'help'
 ];
 
 const read = path => fs.readFileSync(new URL(path, root), 'utf8');
@@ -37,7 +40,7 @@ function pictureHtml(name, description, isFirst) {
   const [width, height] = [picture.readUInt32BE(16), picture.readUInt32BE(20)];
   // Whole windows are 1360 wide. The closer ones are taken larger, to stay sharp.
   const shownWidth = width === 1360 ? width : Math.round(width / 1.25);
-  return `<figure><a href="images/${name}.png"><img src="images/${name}.png" width="${width}" height="${height}" style="max-width:min(100%, ${shownWidth}px)" ${isFirst ? '' : 'loading="lazy" '}alt="${description}"></a></figure>`;
+  return `<figure><a href="images/${name}.png"><img src="images/${name}.png" width="${width}" height="${height}" style="width:min(100%, ${shownWidth}px)" ${isFirst ? '' : 'loading="lazy" '}alt="${description}"></a></figure>`;
 }
 
 function contentHtml({ name, html }) {
@@ -51,10 +54,12 @@ function contentHtml({ name, html }) {
 }
 
 function contentsHtml(current) {
-  return pages.map(({ name, title, headings }) => {
-    if (name !== current.name) return `<li><a href="${name}.html">${title}</a></li>`;
+  const isShowingTabs = ['github-and-forgejo', ...tabNames].includes(current.name);
+  return pages.filter(({ name }) => isShowingTabs || !tabNames.includes(name)).map(({ name, title, headings }) => {
+    const tabClass = tabNames.includes(name) ? 'is-tab' : '';
+    if (name !== current.name) return `<li${tabClass && ` class="${tabClass}"`}><a href="${name}.html">${title}</a></li>`;
     const list = headings.length ? `<ul>${headings.map(({ id, text }) => `<li><a href="#${id}">${text}</a></li>`).join('')}</ul>` : '';
-    return `<li class="is-open"><a href="${name}.html" aria-current="page">${title}</a>${list}</li>`;
+    return `<li class="is-open${tabClass && ` ${tabClass}`}"><a href="${name}.html" aria-current="page">${title}</a>${list}</li>`;
   }).join('\n      ');
 }
 

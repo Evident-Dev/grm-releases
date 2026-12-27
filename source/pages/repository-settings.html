@@ -1,0 +1,26 @@
+<h1>Repository settings</h1>
+<p>These change the repository on GitHub or Forgejo for everyone, not just you. You only get this tab if you're an admin of the repository. What's in it depends on the site.</p>
+<!-- picture: settings-general | The general settings -->
+<div class="table"><table>
+  <tr><th>Section</th><th>What's in it</th></tr>
+  <tr><td>General</td><td>Description, website, topics, default branch, which features are on, and how pull requests get merged.</td></tr>
+  <tr><td>Collaborators</td><td>Who has access, and their role.</td></tr>
+  <tr><td>Branch rules</td><td>Protect branches: needed approvals, checks that must pass, and who can push.</td></tr>
+  <tr><td>Webhooks</td><td>Tell another service when something happens.</td></tr>
+  <tr><td>Deploy keys</td><td>Keys that let a server read, or write to, this one repository.</td></tr>
+  <tr><td>Secrets and variables</td><td>Values for your workflows. You can replace a secret, but not read it back.</td></tr>
+  <tr><td>Danger zone</td><td>Rename, make public or private, transfer, archive or delete the repository.</td></tr>
+</table></div>
+
+<h3 id="settings-rules">Protect a branch</h3>
+<p>Open <strong>Branch rules</strong> and click <strong>Add rule</strong>. Enter a branch name, or a pattern like <code>release/*</code>. Then set the approvals and checks it needs.</p>
+<!-- picture: settings-rule | Adding a branch rule -->
+
+<h3 id="settings-secrets">Secrets and variables</h3>
+<p>Use a secret for passwords and keys, and a variable for anything that can be seen. GRM saves the names in capitals.</p>
+<!-- picture: settings-secrets | Secrets and variables -->
+
+<h3 id="settings-danger">Danger zone</h3>
+<p>You have to type the repository's name to make it public, archive it, transfer it or delete it. GitHub may ask you to sign in again before you can delete.</p>
+<!-- picture: settings-danger | The danger zone -->
+<p class="warning">Deleting a repository here deletes it for everyone and can't be undone. The folder on your computer stays.</p>
