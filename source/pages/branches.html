@@ -1,0 +1,35 @@
+<h1>Branches</h1>
+<h3 id="branch-list">The branch list</h3>
+<p>Double-click a branch to check it out. Branches that are only on the remote fold up at the bottom of the list, and checking one out makes you a local copy.</p>
+<p>The symbols beside each branch:</p>
+<ul>
+  <li><strong>Up arrow and a number:</strong> commits to push.</li>
+  <li><strong>Down arrow and a number:</strong> commits to pull.</li>
+  <li><strong>Computer:</strong> only on your computer.</li>
+  <li><strong>Crossed-out cloud:</strong> it was deleted on the remote.</li>
+  <li><strong>Nothing:</strong> up to date.</li>
+</ul>
+<!-- picture: branch-list | The left panel with branches, stashes, tags, remotes and worktrees -->
+<p>There are four looks for this list in <strong>Preferences &gt; Branches</strong>, including one that sorts branches into folders.</p>
+
+<h3 id="new-branch">New branch</h3>
+<p>Click <strong>New branch</strong> or press <kbd>Ctrl+B</kbd>. Pick a prefix, type a name however you like, and GRM cleans it up. <code>HT-172 Milestone report</code> becomes <code>feature/ht-172-milestone-report</code>. It starts from the base branch unless you pick your current one.</p>
+<!-- picture: new-branch | The New branch window, showing how the name gets cleaned up -->
+<p>To start from an older commit, right-click the commit and pick <strong>New Branch Here…</strong>.</p>
+
+<h3 id="merge">Merge and rebase</h3>
+<p>The <strong>Merge</strong> button brings another branch into yours. <strong>Rebase</strong> moves your commits on top of another branch.</p>
+<!-- picture: merge | Picking a branch to merge -->
+<p>You can also drag:</p>
+<ul>
+  <li>A branch onto a branch, to merge or rebase.</li>
+  <li>A commit onto a local branch, to cherry-pick it there.</li>
+</ul>
+<p>A menu always asks what you want, so a slip of the mouse won't do anything. If it has to switch branches first, the menu says so.</p>
+
+<h3 id="delete-branch">Rename and delete</h3>
+<p>Both are in the right-click menu. You can only rename the branch you're on, and only delete one you're not on. GRM asks a second time if the branch isn't merged.</p>
+
+<h3 id="cleanup">Cleanup Branches</h3>
+<p><strong>Local &gt; Cleanup Branches…</strong> finds local branches that are merged and already gone from the remote. That includes squash and rebase merges. You see the list first and untick any you want to keep.</p>
+<!-- picture: cleanup | The list of merged branches to delete -->

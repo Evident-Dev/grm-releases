@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changes and commits · GRM User Guide</title>
+<meta name="description" content="How to install and use GRM, a free desktop git client.">
+<link rel="icon" href="images/icon.png">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="side">
+  <a class="brand" href="index.html"><img src="images/icon.png" alt="" width="28" height="28">GRM User Guide</a>
+  <nav class="contents" aria-label="Contents">
+    <details id="contents-details" open><summary>Contents</summary><ul>
+      <li><a href="index.html">Getting started</a></li>
+      <li><a href="signing-in.html">Signing in</a></li>
+      <li><a href="repositories.html">Repositories</a></li>
+      <li><a href="repository-window.html">The repository window</a></li>
+      <li class="is-open"><a href="changes-and-commits.html" aria-current="page">Changes and commits</a><ul><li><a href="#staging">Staging</a></li><li><a href="#letters">What the letters mean</a></li><li><a href="#commit">Committing</a></li><li><a href="#discard">Discarding</a></li><li><a href="#diff">Looking at changes</a></li><li><a href="#images">Comparing images</a></li><li><a href="#ignore">Ignoring files</a></li><li><a href="#locks">Locking files</a></li></ul></li>
+      <li><a href="undo.html">Undo</a></li>
+      <li><a href="push-and-pull.html">Push, pull and fetch</a></li>
+      <li><a href="branches.html">Branches</a></li>
+      <li><a href="graph-and-history.html">Graph and history</a></li>
+      <li><a href="conflicts.html">Conflicts</a></li>
+      <li><a href="stashes.html">Stashes</a></li>
+      <li><a href="fixing-history.html">Fixing history</a></li>
+      <li><a href="tags-remotes-folders.html">Tags, remotes and folders</a></li>
+      <li><a href="git-flow.html">Git-Flow</a></li>
+      <li><a href="github-and-forgejo.html">GitHub and Forgejo</a></li>
+      <li><a href="preferences.html">Preferences</a></li>
+      <li><a href="keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      <li><a href="help.html">When something goes wrong</a></li>
+    </ul></details>
+  </nav>
+  <div class="side-buttons">
+    <button type="button" class="theme-button" id="theme-button" aria-label="Switch between light and dark" title="Switch between light and dark">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="download-button" href="https://github.com/Evident-Dev/grm-releases/releases/latest">Download</a>
+  </div>
+</aside>
+<main>
+<article>
+<h1>Changes and commits</h1>
+<h3 id="staging">Staging</h3>
+<p>Staged files go into your next commit. Unstaged ones don't.</p>
+<ul>
+  <li><strong>One file:</strong> tick its box.</li>
+  <li><strong>Several files:</strong> click the first, then <kbd>Shift</kbd>+click the last. <kbd>Ctrl</kbd>+click adds or removes one. Then stage, unstage, discard, stash or lock them all together.</li>
+  <li><strong>One change in a file:</strong> click <strong>Stage this change</strong> above it.</li>
+  <li><strong>Only some lines:</strong> click or drag the line numbers, then click <strong>Stage lines</strong> at the top. <kbd>Shift</kbd>+click picks a range, and <kbd>Esc</kbd> clears it.</li>
+</ul>
+<figure><a href="images/several-files.png"><img src="images/several-files.png" width="510" height="320" style="max-width:min(100%, 408px)" alt="Three files selected, with a button to stage them together"></a></figure>
+<figure><a href="images/lines.png"><img src="images/lines.png" width="1630" height="404" style="max-width:min(100%, 1304px)" loading="lazy" alt="Picked lines in a file, with a button to stage only those"></a></figure>
+<p>To unstage a change or lines, do the same thing on the staged file. Picking lines doesn't work while whitespace changes are hidden.</p>
+
+<h3 id="letters">What the letters mean</h3>
+<div class="table"><table>
+  <tr><th>Letter</th><th>Meaning</th></tr>
+  <tr><td>A</td><td>Added, or a new file</td></tr>
+  <tr><td>M</td><td>Modified</td></tr>
+  <tr><td>D</td><td>Deleted</td></tr>
+  <tr><td>R</td><td>Renamed or moved</td></tr>
+  <tr><td>C</td><td>Copied</td></tr>
+  <tr><td>U</td><td>Has a conflict</td></tr>
+  <tr><td>T</td><td>Type changed, like a file that became a link</td></tr>
+</table></div>
+<p>The <strong>?</strong> next to Files shows this list in the app.</p>
+<figure><a href="images/letters.png"><img src="images/letters.png" width="324" height="368" style="max-width:min(100%, 259px)" loading="lazy" alt="The letters and what they mean, in the app"></a></figure>
+
+<h3 id="commit">Committing</h3>
+<p>Write a message, add comments if you need them, and click <strong>Commit</strong>. In either box, <kbd>Ctrl+Enter</kbd> commits and <kbd>Ctrl+Shift+Enter</kbd> commits and pushes.</p>
+<figure><a href="images/commit-form.png"><img src="images/commit-form.png" width="510" height="337" style="max-width:min(100%, 408px)" loading="lazy" alt="The commit box"></a></figure>
+<ul>
+  <li><strong>Amend last commit</strong> adds what's staged to your last commit, or just changes its message.</li>
+  <li>If your branch has a ticket ID in it, like <code>feature/ht-172-report</code>, GRM starts the message with <code>HT-172</code>. You can turn that off.</li>
+  <li>The count above the box turns a different color past 72 characters. It's only a guide.</li>
+</ul>
+
+<h3 id="discard">Discarding</h3>
+<p><strong>Discard</strong> throws away your changes to the selected files. A new file gets deleted.</p>
+<p class="warning">Undo can't bring back discarded changes. If you're not sure, stash them instead.</p>
+
+<h3 id="diff">Looking at changes</h3>
+<p>Pick a layout at the top of the changes panel:</p>
+<ul>
+  <li><strong>Unified:</strong> old and new lines in one column.</li>
+  <li><strong>Side by side:</strong> old on the left, new on the right, with gaps so they line up.</li>
+  <li><strong>Connected:</strong> also side by side, but with curved bands joining each change instead of gaps.</li>
+</ul>
+<p><kbd>F6</kbd> and <kbd>Shift+F6</kbd> jump between changes. The <strong>Whitespace</strong> button hides changes that are only spaces. Code is colored for more than 200 languages.</p>
+<figure><a href="images/diff-unified.png"><img src="images/diff-unified.png" width="1630" height="404" style="max-width:min(100%, 1304px)" loading="lazy" alt="Unified"></a></figure>
+<figure><a href="images/diff-side.png"><img src="images/diff-side.png" width="1630" height="404" style="max-width:min(100%, 1304px)" loading="lazy" alt="Side by side"></a></figure>
+<figure><a href="images/diff-connected.png"><img src="images/diff-connected.png" width="1630" height="404" style="max-width:min(100%, 1304px)" loading="lazy" alt="Connected"></a></figure>
+
+<h3 id="images">Comparing images</h3>
+<p>Changed images show side by side, with a slider, faded over each other, or as only the difference. It works with the usual web formats plus Targa (<code>.tga</code>) and Photoshop (<code>.psd</code>), and with images in Git LFS.</p>
+<figure><a href="images/image-side.png"><img src="images/image-side.png" width="1630" height="588" style="max-width:min(100%, 1304px)" loading="lazy" alt="Two versions of an image, side by side"></a></figure>
+<figure><a href="images/image-slider.png"><img src="images/image-slider.png" width="1630" height="588" style="max-width:min(100%, 1304px)" loading="lazy" alt="The same image with the slider"></a></figure>
+
+<h3 id="ignore">Ignoring files</h3>
+<p>Right-click a new file and pick <strong>Add to .gitignore</strong>. <strong>Repository &gt; Edit .gitignore</strong> opens the whole file.</p>
+
+<h3 id="locks">Locking files</h3>
+<p>If the repository uses Git LFS, you get <strong>Lock</strong> and <strong>Unlock</strong> buttons. Lock a file before you work on it so nobody else changes it. Each locked file shows who has it, and you can't stage one that someone else locked.</p>
+</article>
+<nav class="steps" aria-label="Pages"><a class="step" href="repository-window.html"><small>Back</small>The repository window</a><a class="step is-next" href="undo.html"><small>Next</small>Undo</a></nav>
+</main>
+<script src="guide.js"></script>
+</body>
+</html>

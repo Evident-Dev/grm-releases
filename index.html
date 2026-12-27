@@ -6,20 +6,48 @@
 <title>GRM User Guide</title>
 <meta name="description" content="How to install and use GRM, a free desktop git client.">
 <link rel="icon" href="images/icon.png">
+<script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav class="contents" aria-label="Contents">
-  <a class="brand" href="#start"><img src="images/icon.png" alt="" width="28" height="28">GRM User Guide</a>
-  <details id="contents-details" open><summary>Contents</summary><ul id="contents-list"></ul></details>
-</nav>
+<aside class="side">
+  <a class="brand" href="index.html"><img src="images/icon.png" alt="" width="28" height="28">GRM User Guide</a>
+  <nav class="contents" aria-label="Contents">
+    <details id="contents-details" open><summary>Contents</summary><ul>
+      <li class="is-open"><a href="index.html" aria-current="page">Getting started</a><ul><li><a href="#need">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#setup">First-time setup</a></li><li><a href="#updates">Updates</a></li><li><a href="#tray">Closing and quitting</a></li></ul></li>
+      <li><a href="signing-in.html">Signing in</a></li>
+      <li><a href="repositories.html">Repositories</a></li>
+      <li><a href="repository-window.html">The repository window</a></li>
+      <li><a href="changes-and-commits.html">Changes and commits</a></li>
+      <li><a href="undo.html">Undo</a></li>
+      <li><a href="push-and-pull.html">Push, pull and fetch</a></li>
+      <li><a href="branches.html">Branches</a></li>
+      <li><a href="graph-and-history.html">Graph and history</a></li>
+      <li><a href="conflicts.html">Conflicts</a></li>
+      <li><a href="stashes.html">Stashes</a></li>
+      <li><a href="fixing-history.html">Fixing history</a></li>
+      <li><a href="tags-remotes-folders.html">Tags, remotes and folders</a></li>
+      <li><a href="git-flow.html">Git-Flow</a></li>
+      <li><a href="github-and-forgejo.html">GitHub and Forgejo</a></li>
+      <li><a href="preferences.html">Preferences</a></li>
+      <li><a href="keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      <li><a href="help.html">When something goes wrong</a></li>
+    </ul></details>
+  </nav>
+  <div class="side-buttons">
+    <button type="button" class="theme-button" id="theme-button" aria-label="Switch between light and dark" title="Switch between light and dark">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="download-button" href="https://github.com/Evident-Dev/grm-releases/releases/latest">Download</a>
+  </div>
+</aside>
 <main>
-
-<article id="start">
+<article>
 <h1>Getting started</h1>
 <p>GRM (Git Repo Manager) is a free desktop git client. It does the everyday stuff like staging, committing and pushing, plus the stuff you'd normally go to the command line or the GitHub website for.</p>
 <p>It uses the git you already have, so your logins, hooks and config all still work. GRM talks straight to GitHub or your Forgejo server. There's no GRM account, and your code doesn't go through a server of ours.</p>
-<figure><a href="images/main.png"><img src="images/main.png" width="1360" height="850" alt="A repository open in GRM: branches on the left, the graph in the middle, changed files on the right and the changes at the bottom"></a></figure>
+<figure><a href="images/main.png"><img src="images/main.png" width="1360" height="850" style="max-width:min(100%, 1360px)" alt="A repository open in GRM: branches on the left, the graph in the middle, changed files on the right and the changes at the bottom"></a></figure>
 
 <h3 id="need">What you need</h3>
 <ul>
@@ -42,6 +70,11 @@
   <li><strong>Protected actions:</strong> an optional password before things like pushing and merging.</li>
   <li><strong>Theme:</strong> light, dark or whatever your system uses.</li>
 </ol>
+<figure><a href="images/setup-signin.png"><img src="images/setup-signin.png" width="850" height="575" style="max-width:min(100%, 680px)" loading="lazy" alt="The sign in step of setup"></a></figure>
+<figure><a href="images/setup-commit.png"><img src="images/setup-commit.png" width="850" height="575" style="max-width:min(100%, 680px)" loading="lazy" alt="The commit info step"></a></figure>
+<figure><a href="images/setup-branches.png"><img src="images/setup-branches.png" width="850" height="575" style="max-width:min(100%, 680px)" loading="lazy" alt="The branch names step"></a></figure>
+<figure><a href="images/setup-protected.png"><img src="images/setup-protected.png" width="850" height="900" style="max-width:min(100%, 680px)" loading="lazy" alt="The protected actions step"></a></figure>
+<figure><a href="images/setup-theme.png"><img src="images/setup-theme.png" width="850" height="575" style="max-width:min(100%, 680px)" loading="lazy" alt="The theme step"></a></figure>
 <p>To go through it again, use <strong>Help &gt; Run Setup Again</strong>.</p>
 
 <h3 id="updates">Updates</h3>
@@ -51,561 +84,7 @@
 <h3 id="tray">Closing and quitting</h3>
 <p>Closing the last window doesn't quit GRM. It stays in the tray by the clock. Right-click the tray icon to quit, check for updates or turn on <strong>Start at login</strong>.</p>
 </article>
-
-<article id="accounts">
-<h2>Signing in</h2>
-<h3 id="github">GitHub</h3>
-<ol>
-  <li>Click <strong>Sign in with GitHub</strong>. GRM shows you a code.</li>
-  <li>Click <strong>Open GitHub</strong>. This copies the code and opens the page in your browser.</li>
-  <li>Paste the code and approve it. GRM signs in by itself after that.</li>
-</ol>
-<p>If an organization's repositories are missing, go to <strong>Preferences &gt; GitHub account</strong> and click <strong>Manage access</strong>. Some organizations need an owner to approve GRM first.</p>
-
-<h3 id="forgejo">Forgejo</h3>
-<p>You can sign in to more than one server.</p>
-<ol>
-  <li>Click <strong>Sign in to Forgejo</strong> and enter the server's address.</li>
-  <li>Click <strong>Get token</strong>. The server's token page opens in your browser.</li>
-  <li>Make a token with repository and issue set to <strong>read and write</strong>, and user and package set to <strong>read</strong>.</li>
-  <li>Paste it into GRM and click <strong>Sign in</strong>.</li>
-</ol>
-<p>Cloning, pulling and pushing use this sign-in too, so git won't ask you again.</p>
-
-<h3 id="sign-out">Signing out</h3>
-<p>Go to <strong>Preferences</strong> and pick <strong>GitHub account</strong> or <strong>Forgejo servers</strong>. Sign-ins are encrypted on your computer.</p>
-</article>
-
-<article id="repositories">
-<h2>Repositories</h2>
-<p>GRM opens to your list of repositories. Click one to open it. Each repository gets its own window, so you can have several open. Get back to the list any time with <kbd>Ctrl+1</kbd>.</p>
-<p>The icon beside each one shows if it's on GitHub, Forgejo, some other remote, or only on your computer. The X takes it off the list. It doesn't delete anything.</p>
-
-<h3 id="add">Add a folder you already have</h3>
-<p>Click <strong>Add repository</strong> and pick the folder.</p>
-
-<h3 id="create">Make a new repository</h3>
-<p>Add a folder that doesn't have git yet, and GRM offers to set it up:</p>
-<ul>
-  <li><strong>Default branch:</strong> <code>main</code> unless you change it.</li>
-  <li><strong>Ignore file:</strong> a ready-made <code>.gitignore</code> for Unreal Engine, Unity, Godot, Visual Studio or Node. GRM picks one if it recognizes your project.</li>
-  <li><strong>Large files:</strong> tracks art, audio and models with Git LFS. On Unreal projects, it also makes assets lockable so two people don't edit the same one.</li>
-  <li><strong>First commit:</strong> commits everything in the folder.</li>
-  <li><strong>GitHub:</strong> publishes it to your account or an organization, private by default. This needs the first commit.</li>
-</ul>
-<p>Already have the repository online? Pick <strong>Connect to GitHub</strong> instead. Files in the folder stay, and show up as changes.</p>
-
-<h3 id="clone">Clone</h3>
-<p>Click <strong>Clone…</strong> or press <kbd>Ctrl+Shift+O</kbd>. Paste an address, or click <strong>GitHub</strong> or <strong>Forgejo</strong> to search your own repositories by name. Pick where it goes and click <strong>Clone</strong>.</p>
-
-<h3 id="large">Large repositories</h3>
-<p>Open <strong>Large repository</strong> in the Clone window if you don't want the whole thing:</p>
-<ul>
-  <li><strong>History:</strong> everything, or only the latest 1, 100 or 1000 commits.</li>
-  <li><strong>Only these folders:</strong> folder names with commas between them. Files at the top level always come along.</li>
-  <li><strong>Download older versions of files only when needed:</strong> a faster clone, but looking at old files needs a connection.</li>
-</ul>
-<p>You can change your mind later. <strong>Repository &gt; Choose Folders…</strong> changes which folders you have, and <strong>Repository &gt; Download Full History</strong> gets the rest of the commits.</p>
-</article>
-
-<article id="window">
-<h2>The repository window</h2>
-<ul>
-  <li><strong>Far left:</strong> the tabs. Changes and Code are always there. The rest depends on what the repository has on GitHub or Forgejo.</li>
-  <li><strong>Top:</strong> the main buttons, and the branch you're on.</li>
-  <li><strong>Left panel:</strong> branches, stashes, tags, remotes, worktrees and submodules.</li>
-  <li><strong>Middle:</strong> the graph of commits.</li>
-  <li><strong>Right panel:</strong> your changed files and the commit box.</li>
-  <li><strong>Bottom:</strong> the changes in whatever file or commit you clicked.</li>
-</ul>
-<p>Drag the lines between panels to resize them. Double-click the ones beside the graph to reset them. GRM remembers the size and place of each repository's window.</p>
-<p>Right-click things. Files, commits, branches, stashes, tags, remotes, worktrees and submodules all have their own menu.</p>
-
-<h3 id="palette">Command palette</h3>
-<p>Press <kbd>Ctrl+Shift+P</kbd> and type part of a command or a branch name. Arrow keys move, <kbd>Enter</kbd> runs it. The last few you used come first.</p>
-
-<h3 id="base">The base branch banner</h3>
-<p>The base branch is the one your work goes back into. GRM uses <code>develop</code> if there is one, or else the remote's default branch.</p>
-<p>When the base branch gets new commits, a yellow banner tells you how many, and if any of them touch files you've changed. You can merge or rebase right from the banner. To use another base, go to <strong>Branch &gt; Set Base Branch…</strong>.</p>
-</article>
-
-<article id="changes">
-<h2>Changes and commits</h2>
-<h3 id="staging">Staging</h3>
-<p>Staged files go into your next commit. Unstaged ones don't.</p>
-<ul>
-  <li><strong>One file:</strong> tick its box.</li>
-  <li><strong>Several files:</strong> click the first, then <kbd>Shift</kbd>+click the last. <kbd>Ctrl</kbd>+click adds or removes one. Then stage, unstage, discard, stash or lock them all together.</li>
-  <li><strong>One change in a file:</strong> click <strong>Stage this change</strong> above it.</li>
-  <li><strong>Only some lines:</strong> click or drag the line numbers, then click <strong>Stage lines</strong> at the top. <kbd>Shift</kbd>+click picks a range, and <kbd>Esc</kbd> clears it.</li>
-</ul>
-<p>To unstage a change or lines, do the same thing on the staged file. Picking lines doesn't work while whitespace changes are hidden.</p>
-
-<h3 id="letters">What the letters mean</h3>
-<div class="table"><table>
-  <tr><th>Letter</th><th>Meaning</th></tr>
-  <tr><td>A</td><td>Added, or a new file</td></tr>
-  <tr><td>M</td><td>Modified</td></tr>
-  <tr><td>D</td><td>Deleted</td></tr>
-  <tr><td>R</td><td>Renamed or moved</td></tr>
-  <tr><td>C</td><td>Copied</td></tr>
-  <tr><td>U</td><td>Has a conflict</td></tr>
-  <tr><td>T</td><td>Type changed, like a file that became a link</td></tr>
-</table></div>
-<p>The <strong>?</strong> next to Files shows this list in the app.</p>
-
-<h3 id="commit">Committing</h3>
-<p>Write a message, add comments if you need them, and click <strong>Commit</strong>. In either box, <kbd>Ctrl+Enter</kbd> commits and <kbd>Ctrl+Shift+Enter</kbd> commits and pushes.</p>
-<ul>
-  <li><strong>Amend last commit</strong> adds what's staged to your last commit, or just changes its message.</li>
-  <li>If your branch has a ticket ID in it, like <code>feature/ht-172-report</code>, GRM starts the message with <code>HT-172</code>. You can turn that off.</li>
-  <li>The count above the box turns a different color past 72 characters. It's only a guide.</li>
-</ul>
-
-<h3 id="discard">Discarding</h3>
-<p><strong>Discard</strong> throws away your changes to the selected files. A new file gets deleted.</p>
-<p class="warning">Undo can't bring back discarded changes. If you're not sure, stash them instead.</p>
-
-<h3 id="diff">Looking at changes</h3>
-<p>Pick a layout at the top of the changes panel:</p>
-<ul>
-  <li><strong>Unified:</strong> old and new lines in one column.</li>
-  <li><strong>Side by side:</strong> old on the left, new on the right, with gaps so they line up.</li>
-  <li><strong>Connected:</strong> also side by side, but with curved bands joining each change instead of gaps.</li>
-</ul>
-<p><kbd>F6</kbd> and <kbd>Shift+F6</kbd> jump between changes. The <strong>Whitespace</strong> button hides changes that are only spaces. Code is colored for more than 200 languages.</p>
-
-<h3 id="images">Comparing images</h3>
-<p>Changed images show side by side, with a slider, faded over each other, or as only the difference. It works with the usual web formats plus Targa (<code>.tga</code>) and Photoshop (<code>.psd</code>), and with images in Git LFS.</p>
-
-<h3 id="ignore">Ignoring files</h3>
-<p>Right-click a new file and pick <strong>Add to .gitignore</strong>. <strong>Repository &gt; Edit .gitignore</strong> opens the whole file.</p>
-
-<h3 id="locks">Locking files</h3>
-<p>If the repository uses Git LFS, you get <strong>Lock</strong> and <strong>Unlock</strong> buttons. Lock a file before you work on it so nobody else changes it. Each locked file shows who has it, and you can't stage one that someone else locked.</p>
-</article>
-
-<article id="undo">
-<h2>Undo</h2>
-<p>Click <strong>Undo</strong> or press <kbd>Ctrl+Shift+U</kbd> to take back the last git action. Hover over the button to see what that is. Click again to go back further.</p>
-<p>It works for:</p>
-<ul>
-  <li>Commits, amends and Undo Last Commit</li>
-  <li>Merges, rebases and pulls</li>
-  <li>Cherry-picks and reverts</li>
-  <li>Resets and edited history</li>
-  <li>Deleted local branches, deleted local tags and dropped stashes</li>
-</ul>
-<p>It remembers the last 30 actions in each repository, but only until you quit GRM. If you've moved the branch some other way since, like from the command line, Undo turns off so it doesn't mess that up.</p>
-<p>If what you're undoing is already pushed, GRM asks first, because you may have to force push afterward.</p>
-<p><strong>Local &gt; Undo Last Commit…</strong> is different. It always takes back the newest commit and keeps its changes staged.</p>
-</article>
-
-<article id="sync">
-<h2>Push, pull and fetch</h2>
-<h3 id="push">Push</h3>
-<p><strong>Push</strong> sends your commits. The number on it is how many are waiting. On a new branch it says <strong>Publish</strong>, and puts the branch on the remote for the first time.</p>
-
-<h3 id="pull">Pull</h3>
-<p><strong>Pull</strong> gets everyone else's commits. By default it merges them in and stashes your uncommitted changes while it works. You can switch it to rebase in Preferences.</p>
-
-<h3 id="fetch">Fetch</h3>
-<p><strong>Fetch</strong> only checks what's new, without changing your files. GRM does it by itself every 5 minutes.</p>
-
-<h3 id="force-push">Force push</h3>
-<p>This replaces the remote branch with yours. You need it after changing commits that were already pushed. It's off until you turn it on in <strong>Preferences &gt; Pull and push</strong>.</p>
-<p>GRM never force pushes your base branch, and it stops if someone else pushed since your last fetch.</p>
-</article>
-
-<article id="branches">
-<h2>Branches</h2>
-<h3 id="branch-list">The branch list</h3>
-<p>Double-click a branch to check it out. Branches that are only on the remote fold up at the bottom of the list, and checking one out makes you a local copy.</p>
-<p>The symbols beside each branch:</p>
-<ul>
-  <li><strong>Up arrow and a number:</strong> commits to push.</li>
-  <li><strong>Down arrow and a number:</strong> commits to pull.</li>
-  <li><strong>Computer:</strong> only on your computer.</li>
-  <li><strong>Crossed-out cloud:</strong> it was deleted on the remote.</li>
-  <li><strong>Nothing:</strong> up to date.</li>
-</ul>
-<p>There are four looks for this list in <strong>Preferences &gt; Branches</strong>, including one that sorts branches into folders.</p>
-
-<h3 id="new-branch">New branch</h3>
-<p>Click <strong>New branch</strong> or press <kbd>Ctrl+B</kbd>. Pick a prefix, type a name however you like, and GRM cleans it up. <code>HT-172 Milestone report</code> becomes <code>feature/ht-172-milestone-report</code>. It starts from the base branch unless you pick your current one.</p>
-<p>To start from an older commit, right-click the commit and pick <strong>New Branch Here…</strong>.</p>
-
-<h3 id="merge">Merge and rebase</h3>
-<p>The <strong>Merge</strong> button brings another branch into yours. <strong>Rebase</strong> moves your commits on top of another branch.</p>
-<p>You can also drag:</p>
-<ul>
-  <li>A branch onto a branch, to merge or rebase.</li>
-  <li>A commit onto a local branch, to cherry-pick it there.</li>
-</ul>
-<p>A menu always asks what you want, so a slip of the mouse won't do anything. If it has to switch branches first, the menu says so.</p>
-
-<h3 id="delete-branch">Rename and delete</h3>
-<p>Both are in the right-click menu. You can only rename the branch you're on, and only delete one you're not on. GRM asks a second time if the branch isn't merged.</p>
-
-<h3 id="cleanup">Cleanup Branches</h3>
-<p><strong>Local &gt; Cleanup Branches…</strong> finds local branches that are merged and already gone from the remote. That includes squash and rebase merges. You see the list first and untick any you want to keep.</p>
-</article>
-
-<article id="graph">
-<h2>Graph and history</h2>
-<h3 id="layouts">Compact and expanded</h3>
-<p>Switch in the <strong>View</strong> menu. <strong>Compact</strong> shows your branch and its base. <strong>Expanded</strong> shows every branch, each with its own named column. Hover over a branch to fade the others.</p>
-<figure><a href="images/expanded.png"><img src="images/expanded.png" width="1360" height="850" loading="lazy" alt="The expanded graph, with a named column for each branch"></a></figure>
-<p>Commits in yellow are on the base branch but not on yours yet.</p>
-
-<h3 id="commit-menu">What you can do with a commit</h3>
-<p>Click one to see its files and changes. Right-click it for these:</p>
-<div class="table"><table>
-  <tr><th>Menu item</th><th>What it does</th></tr>
-  <tr><td>New Branch Here</td><td>Starts a branch at that commit.</td></tr>
-  <tr><td>Add Tag</td><td>Tags it, usually for a version.</td></tr>
-  <tr><td>Cherry-pick</td><td>Copies it onto your current branch.</td></tr>
-  <tr><td>Revert</td><td>Makes a new commit that undoes it. Safe for pushed commits.</td></tr>
-  <tr><td>Edit History from Here</td><td>Changes that commit and the ones after it. See <a href="#edit-history">Edit history</a>.</td></tr>
-  <tr><td>Compare</td><td>Shows what's different between it and your branch.</td></tr>
-  <tr><td>Bisect from This Good Commit</td><td>Starts hunting for a bad commit. See <a href="#bisect">Bisect</a>.</td></tr>
-  <tr><td>Reset, Keep Changes Staged</td><td>Moves your branch back to it. The later changes stay staged.</td></tr>
-  <tr><td>Reset, Keep Changes Unstaged</td><td>Same, but the changes are unstaged.</td></tr>
-  <tr><td>Reset, Discard Changes</td><td>Moves back and throws away the later changes, plus anything uncommitted.</td></tr>
-</table></div>
-
-<h3 id="search">Find a commit</h3>
-<p>The <strong>Filter commits</strong> box only looks at commits in the graph. <kbd>Ctrl+Shift+H</kbd> searches the whole history by message or commit ID, author, file, or code that was added or removed. Search every branch or just yours. It shows up to 500 matches.</p>
-
-<h3 id="file-history">File history and blame</h3>
-<p>Right-click a file. <strong>File History</strong> lists every commit that changed it, even from before it was renamed. <strong>Blame</strong> shows who last changed each line. Click a name to see that commit.</p>
-
-<h3 id="compare">Compare</h3>
-<p><strong>Branch &gt; Compare…</strong> shows the files and commits that differ between any two branches, tags or commits. <strong>All differences</strong> compares them as they are now. <strong>Since they split</strong> leaves out changes that only happened on the first one.</p>
-
-<h3 id="signed">Signed commits</h3>
-<p>Signed commits get a small mark. Click the commit and GRM checks the signature. <strong>Verified</strong> means it's good. <strong>Signed, not checked</strong> means your computer doesn't have the key to check it.</p>
-</article>
-
-<article id="conflicts">
-<h2>Conflicts</h2>
-<p>When git can't combine two changes by itself, a red banner shows up. Click <strong>Solve conflicts</strong>. If a stash caused it, there's no banner, so click <strong>Solve</strong> above the files instead.</p>
-<figure class="is-top"><a href="images/conflicts.png"><img src="images/conflicts.png" width="1360" height="850" loading="lazy" alt="The conflict solver, with your version on the left, theirs on the right and the result below"></a></figure>
-<ol>
-  <li>For each conflict, click <strong>Use yours</strong>, <strong>Use theirs</strong> or <strong>Use both</strong>.</li>
-  <li>Edit the <strong>Result</strong> box if neither one is quite right.</li>
-  <li>Click <strong>Save and stage</strong>, then do the next file.</li>
-  <li>Finish up. Click <strong>Continue</strong> for a rebase. For anything else, commit.</li>
-</ol>
-<p><strong>Original</strong> shows what the lines looked like before either change. If one side deleted the file, you choose to keep it or delete it.</p>
-<p>Want out? <strong>Abort</strong> in the banner puts everything back how it was before you started.</p>
-</article>
-
-<article id="stashes">
-<h2>Stashes</h2>
-<p>A stash puts your changes away so you can do something else. Click <strong>Stash</strong> or press <kbd>Ctrl+Shift+S</kbd>, give it a name, and pick all changes, only the selected files, or only what's staged.</p>
-<p>Stashes are listed in the left panel. Click one to see what's in it, or right-click it:</p>
-<ul>
-  <li><strong>Apply:</strong> brings the changes back and keeps the stash. Double-clicking does this too.</li>
-  <li><strong>Pop:</strong> brings them back and removes the stash.</li>
-  <li><strong>New Branch from Stash…:</strong> puts them on a new branch.</li>
-  <li><strong>Drop…:</strong> deletes the stash. Undo can bring it back.</li>
-</ul>
-<p>To get back just one file, open the stash, right-click the file and pick <strong>Restore This File</strong>.</p>
-</article>
-
-<article id="rewrite">
-<h2>Fixing history</h2>
-<h3 id="edit-history">Edit history</h3>
-<p>Clean up your commits before you share them. Right-click the oldest commit you want to change and pick <strong>Edit History from Here…</strong>.</p>
-<figure class="is-top"><a href="images/history.png"><img src="images/history.png" width="1360" height="850" loading="lazy" alt="The Edit history window, with an action beside each commit"></a></figure>
-<ul>
-  <li><strong>Reorder:</strong> drag commits, or use the arrows.</li>
-  <li><strong>Message:</strong> write a new message.</li>
-  <li><strong>Squash into the one below:</strong> combines two commits.</li>
-  <li><strong>Drop:</strong> removes the commit and its changes.</li>
-  <li><strong>Split:</strong> stops at that commit so you can commit it in parts. Click <strong>Continue</strong> when you're done.</li>
-</ul>
-<p>Nothing happens until you click <strong>Save changes</strong>. Commits marked <strong>Pushed</strong> are already on the remote, so changing those means a force push.</p>
-
-<h3 id="reflog">Find lost commits</h3>
-<p><strong>Branch &gt; Reflog and Lost Commits</strong> lists everywhere your branch has pointed. Pick <strong>Lost</strong> to see only commits that aren't on any branch or tag. Click <strong>New branch here…</strong> to get one back.</p>
-
-<h3 id="bisect">Bisect</h3>
-<p>Something broke and you don't know when? Bisect finds the commit without checking them all.</p>
-<ol>
-  <li>Find an old commit that worked. Right-click it and pick <strong>Bisect from This Good Commit</strong>.</li>
-  <li>GRM checks out a commit about halfway. Test your project.</li>
-  <li>Click <strong>Good</strong> or <strong>Bad</strong>, or <strong>Skip</strong> if you can't test that one.</li>
-  <li>Keep going until it names the first bad commit.</li>
-  <li>Click <strong>End bisect</strong> to go back to your branch.</li>
-</ol>
-</article>
-
-<article id="more-git">
-<h2>Tags, remotes and folders</h2>
-<h3 id="tags">Tags</h3>
-<p>Add one from the left panel or by right-clicking a commit. Tick <strong>Push the tag</strong> to send it right away. Right-click a tag to push it, check it out, or delete it here or on the remote. <strong>Remote &gt; Push All Tags</strong> sends them all.</p>
-
-<h3 id="remotes">Remotes</h3>
-<p>Remotes are the servers your repository syncs with. Add, change, fetch or remove them from the left panel. Removing one doesn't change anything on the server.</p>
-
-<h3 id="worktrees">Worktrees</h3>
-<p>A worktree lets you have a second branch open in its own folder and window, so you don't have to stash and switch. Click the plus next to <strong>Worktrees</strong>, pick a branch, and it opens.</p>
-<p>When you're done, close its window, then right-click it and pick <strong>Remove…</strong>. That deletes the folder. The branch and its commits stay.</p>
-
-<h3 id="submodules">Submodules</h3>
-<p>A submodule is another repository inside yours, held at a certain commit. The left panel shows if one is <strong>not set up</strong>, on an <strong>other commit</strong>, or <strong>changed</strong>. Double-click to open it, and GRM downloads it first if it has to.</p>
-<p>Right-click to go back to the recorded commit, or to get the latest from its remote.</p>
-</article>
-
-<article id="git-flow">
-<h2>Git-Flow</h2>
-<p>Git-Flow is a way of working with set kinds of branches. You don't need to install anything extra, and GRM uses the same settings as the git-flow tool.</p>
-<div class="table"><table>
-  <tr><th>Kind</th><th>Starts from</th><th>Goes into</th><th>Version tag</th></tr>
-  <tr><td>Feature</td><td>develop</td><td>develop</td><td>No</td></tr>
-  <tr><td>Release</td><td>develop</td><td>main and develop</td><td>Yes</td></tr>
-  <tr><td>Hotfix</td><td>main</td><td>main and develop</td><td>Yes</td></tr>
-</table></div>
-<p>Click <strong>Git-Flow</strong> to start a branch. The first time, it asks for your branch names, prefixes and tag prefix.</p>
-<p>To wrap one up, pick <strong>Finish</strong>. GRM merges it everywhere it goes and adds the tag. You choose if it also pushes and deletes the branch. Commit or stash your changes first.</p>
-<p>If your main branches are protected, use <strong>Pull Request into…</strong> from the same menu instead.</p>
-<p>If a finish stops partway, like for a conflict, a banner lets you <strong>Continue</strong>, <strong>Undo</strong> it, or <strong>Leave as is</strong>. You can't undo it there once it's pushed.</p>
-</article>
-
-<article id="site">
-<h2>GitHub and Forgejo</h2>
-<p>These tabs only show up when the repository has them, and they keep themselves up to date while they're open.</p>
-<div class="table"><table>
-  <tr><th>Tab</th><th>GitHub</th><th>Forgejo</th></tr>
-  <tr><td>Issues</td><td>Yes</td><td>Yes</td></tr>
-  <tr><td>Pull requests</td><td>Yes</td><td>Yes</td></tr>
-  <tr><td>Wiki</td><td>Yes</td><td>Yes</td></tr>
-  <tr><td>Repository settings</td><td>Yes</td><td>Yes</td></tr>
-  <tr><td>Projects</td><td>Yes</td><td>Link to the website</td></tr>
-  <tr><td>Actions</td><td>Yes</td><td>No</td></tr>
-  <tr><td>Agents</td><td>Yes</td><td>No</td></tr>
-  <tr><td>Security and quality</td><td>Yes</td><td>No</td></tr>
-  <tr><td>Insights</td><td>Yes</td><td>No</td></tr>
-  <tr><td>Packages</td><td>No</td><td>Yes</td></tr>
-  <tr><td>Activity</td><td>No</td><td>Yes</td></tr>
-</table></div>
-
-<h3 id="code">Code</h3>
-<p>Browse the files on your current branch, with readmes, history and blame. It shows what's committed, not your unsaved changes. This one works without GitHub or Forgejo.</p>
-
-<h3 id="pull-requests">Pull requests</h3>
-<p>Push your branch, then click the plus to open a pull request into the base branch. Tick <strong>Draft</strong> if it isn't ready.</p>
-<ul>
-  <li><strong>Review:</strong> open <strong>Files changed</strong> and click a line number to comment on it. <strong>Comment now</strong> posts it. <strong>Add to review</strong> holds it until you approve, request changes or comment.</li>
-  <li><strong>Try it:</strong> <strong>Check out</strong> puts the pull request's branch on your computer.</li>
-  <li><strong>Merge:</strong> pick merge commit, squash or rebase. GRM tells you if something's in the way, like conflicts or a missing review.</li>
-  <li><strong>Change it:</strong> edit the title, description, target branch, reviewers, assignees and labels. Close it, reopen it, or switch it to a draft.</li>
-  <li><strong>After merging:</strong> delete the branch from the remote with <strong>Delete branch…</strong>.</li>
-</ul>
-
-<h3 id="issues">Issues</h3>
-<p>Read, open, comment on, edit and close issues. <strong>Start a branch…</strong> makes a branch already named after the issue.</p>
-
-<h3 id="actions">Actions</h3>
-<p>See your workflow runs with their jobs, steps and logs. The log opens at the first error. Re-run everything or only what failed, or cancel a run. The plus starts a workflow by hand, if it's set up to allow that.</p>
-
-<h3 id="projects">Projects</h3>
-<p>Work with the GitHub project boards linked to the repository. Drag cards between columns, add drafts, issues and pull requests, and click a card to change its fields. The menu on a project lets you edit, copy, unlink, close or delete it, change its fields, and bring back archived items. A board shows its first 500 items.</p>
-
-<h3 id="wiki">Wiki</h3>
-<p>Read, write, rename and delete pages, with a preview. <strong>History</strong> shows older versions and lets you restore one. On GitHub, you have to make the first page on the website.</p>
-
-<h3 id="other-tabs">The smaller tabs</h3>
-<ul>
-  <li><strong>Agents:</strong> tasks for GitHub's coding agents. See how they're doing, or start one.</li>
-  <li><strong>Security and quality:</strong> open alerts from GitHub.</li>
-  <li><strong>Insights:</strong> commits, visitors, clones, contributors and languages.</li>
-  <li><strong>Packages:</strong> packages on Forgejo linked to the repository.</li>
-  <li><strong>Activity:</strong> what people have been doing in a Forgejo repository.</li>
-</ul>
-
-<h3 id="repository-settings">Repository settings</h3>
-<p>These change the repository on GitHub or Forgejo for everyone, not just you. You only get this tab if you're an admin of the repository. What's in it depends on the site.</p>
-<div class="table"><table>
-  <tr><th>Section</th><th>What's in it</th></tr>
-  <tr><td>General</td><td>Description, website, topics, default branch, which features are on, and how pull requests get merged.</td></tr>
-  <tr><td>Collaborators</td><td>Who has access, and their role.</td></tr>
-  <tr><td>Branch rules</td><td>Protect branches: needed approvals, checks that must pass, and who can push.</td></tr>
-  <tr><td>Webhooks</td><td>Tell another service when something happens.</td></tr>
-  <tr><td>Deploy keys</td><td>Keys that let a server read, or write to, this one repository.</td></tr>
-  <tr><td>Secrets and variables</td><td>Values for your workflows. You can replace a secret, but not read it back.</td></tr>
-  <tr><td>Danger zone</td><td>Rename, make public or private, transfer, archive or delete the repository.</td></tr>
-</table></div>
-<p class="warning">Deleting a repository here deletes it for everyone and can't be undone. The folder on your computer stays.</p>
-</article>
-
-<article id="preferences">
-<h2>Preferences</h2>
-<p>Open them with <kbd>Ctrl+,</kbd> or the gear. Changes save right away and apply to every repository. The search box finds a setting by name.</p>
-<figure><a href="images/preferences.png"><img src="images/preferences.png" width="1360" height="850" loading="lazy" alt="The Preferences window, open to Branches"></a></figure>
-
-<h3 id="preferences-general">General</h3>
-<div class="table"><table>
-  <tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr>
-  <tr><td>Theme</td><td>Match system</td><td>Light, dark, or whatever your system uses.</td></tr>
-  <tr><td>Colors</td><td>System accent</td><td>Your system's accent color, or GRM's teal.</td></tr>
-  <tr><td>Dates</td><td>Short</td><td>Short is like <em>Yesterday</em>. Full is like <em>2026-12-18 10:12</em>.</td></tr>
-  <tr><td>Ask before discarding changes</td><td>On</td><td>Leave this on. Discards can't be undone.</td></tr>
-  <tr><td>Reset all preferences</td><td></td><td>Puts every setting back. Your repository list and sign-ins stay.</td></tr>
-</table></div>
-
-<h3 id="preferences-branches">Branches</h3>
-<div class="table"><table>
-  <tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr>
-  <tr><td>Branch list</td><td>Symbols on the right</td><td>Four looks: symbols on the left in color, on the left in quiet colors, on the right, or in folders.</td></tr>
-  <tr><td>Prefixes</td><td><code>feature/</code> <code>bugfix/</code> <code>hotfix/</code> <code>art/</code> <code>release/</code></td><td>The choices in the New branch window.</td></tr>
-  <tr><td>Branch Name Spaces</td><td>Hyphens</td><td>Turns spaces into hyphens or underscores.</td></tr>
-  <tr><td>Lowercase Branch Names</td><td>On</td><td>Makes new names lowercase.</td></tr>
-  <tr><td>New branches must use a prefix</td><td>On</td><td>Turn it off to get a <strong>No prefix</strong> choice.</td></tr>
-</table></div>
-
-<h3 id="preferences-commits">Commits</h3>
-<div class="table"><table>
-  <tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr>
-  <tr><td>Start the message with the ticket ID</td><td>On</td><td>Takes it from the branch name.</td></tr>
-  <tr><td>Trim spaces</td><td>On</td><td>Removes extra spaces around your message.</td></tr>
-  <tr><td>Message length guide</td><td>72</td><td>Where the count changes color. 0 turns it off.</td></tr>
-  <tr><td>Make Commit and push the main button</td><td>Off</td><td>Swaps the two commit buttons.</td></tr>
-</table></div>
-
-<h3 id="preferences-remote">Pull and push</h3>
-<div class="table"><table>
-  <tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr>
-  <tr><td>When pulling</td><td>Merge</td><td>Merge remote changes, or rebase your commits on top of them.</td></tr>
-  <tr><td>Stash uncommitted changes while pulling</td><td>On</td><td>Puts your changes away during a pull, then brings them back.</td></tr>
-  <tr><td>Allow force push</td><td>Off</td><td>See <a href="#force-push">Force push</a>.</td></tr>
-</table></div>
-
-<h3 id="preferences-password">Protected actions</h3>
-<p>Set a password and GRM asks for it before the actions you tick. It's there to stop mistakes, like pushing when you didn't mean to. It doesn't lock anyone out, since it can be changed right there without the old one.</p>
-<div class="table"><table>
-  <tr><th>Action</th><th>Starts as</th></tr>
-  <tr><td>Push</td><td>Ticked</td></tr>
-  <tr><td>Force push</td><td>Ticked</td></tr>
-  <tr><td>Merge branches</td><td>Ticked</td></tr>
-  <tr><td>Merge pull requests</td><td>Ticked</td></tr>
-  <tr><td>Rebase, which includes editing history</td><td>Off</td></tr>
-  <tr><td>Reset a branch or undo a commit</td><td>Off</td></tr>
-  <tr><td>Discard changes, drop stashes or remove worktrees</td><td>Off</td></tr>
-  <tr><td>Delete branches and tags</td><td>Off</td></tr>
-</table></div>
-<p>None of this does anything until you set a password. It needs at least 4 characters. <strong>How often to ask</strong> can be every time, once an hour, once a day or never.</p>
-
-<h3 id="preferences-fetch">Fetch and refresh</h3>
-<div class="table"><table>
-  <tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr>
-  <tr><td>Fetch in the background</td><td>Every 5 minutes</td><td>Off, or every 1, 5, 15 or 30 minutes.</td></tr>
-  <tr><td>Remove branches deleted on the remote</td><td>On</td><td>Clears old remote branches off your list. Your local ones stay.</td></tr>
-  <tr><td>Fetch every remote</td><td>Off</td><td>Checks all your remotes, not only <code>origin</code>.</td></tr>
-  <tr><td>Refresh files in the background</td><td>On</td><td>Keeps the file list current while you're in another app.</td></tr>
-</table></div>
-
-<h3 id="preferences-notifications">Notifications</h3>
-<div class="table"><table>
-  <tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr>
-  <tr><td>Reviews</td><td>On</td><td>Someone reviews your pull request, or wants you to review theirs.</td></tr>
-  <tr><td>Failed checks</td><td>On</td><td>A check fails on your pull request.</td></tr>
-</table></div>
-<p>Click a notification to open the pull request. GRM looks each time it fetches, for repositories you have open. If background fetch is off, you'll only hear about things when you fetch yourself.</p>
-
-<h3 id="preferences-graph">Graph</h3>
-<div class="table"><table>
-  <tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr>
-  <tr><td>Layout</td><td>Compact</td><td>Compact or expanded.</td></tr>
-  <tr><td>Show author pictures</td><td>On</td><td>Pictures from GitHub, or initials.</td></tr>
-  <tr><td>Commits to show</td><td>400</td><td>From 50 to 5000. More takes longer to load.</td></tr>
-</table></div>
-
-<h3 id="preferences-changes">Changes view</h3>
-<div class="table"><table>
-  <tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr>
-  <tr><td>Layout</td><td>Connected</td><td>Connected, side by side or unified.</td></tr>
-  <tr><td>Color code by language</td><td>On</td><td>Colors in changes, blame and Code.</td></tr>
-  <tr><td>Hide whitespace changes</td><td>Off</td><td>Same as the Whitespace button.</td></tr>
-  <tr><td>Unchanged lines around each change</td><td>3</td><td>From 0 to 50.</td></tr>
-  <tr><td>Font size</td><td>12.5</td><td>From 9 to 22.</td></tr>
-</table></div>
-
-<h3 id="preferences-git">Git program</h3>
-<div class="table"><table>
-  <tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr>
-  <tr><td>Git program</td><td>Automatic</td><td>Only set this if GRM can't find git, or you have more than one.</td></tr>
-  <tr><td>Editor command</td><td><code>code</code></td><td>What <strong>Tools &gt; Open in Editor</strong> runs. <code>code</code> is Visual Studio Code.</td></tr>
-</table></div>
-
-<h3 id="preferences-identity">Git identity</h3>
-<p>These save to git's own settings on your computer, so they also change what the command line and other git apps use.</p>
-<div class="table"><table>
-  <tr><th>Setting</th><th>What it does</th></tr>
-  <tr><td>Name and Email</td><td>What goes on your commits. Use an email that's on your GitHub account so commits link to you.</td></tr>
-  <tr><td>Default branch for new repositories</td><td>The branch git starts with when you make a repository from the command line.</td></tr>
-  <tr><td>Line endings</td><td>If git converts between Windows and Unix line endings. Leave it alone unless your team says otherwise.</td></tr>
-  <tr><td>Sign every commit</td><td>Proves commits came from you. You need a signing key set up first.</td></tr>
-  <tr><td>Signing format, key and program</td><td>GPG, SSH or X.509, which key to use, and the program that signs.</td></tr>
-</table></div>
-</article>
-
-<article id="shortcuts">
-<h2>Keyboard shortcuts</h2>
-<p><kbd>Ctrl+/</kbd> shows these in the app. The arrow keys move through commits and files.</p>
-<div class="table"><table>
-  <tr><th>Shortcut</th><th>What it does</th></tr>
-  <tr><td><kbd>Ctrl+Shift+P</kbd></td><td>Command palette</td></tr>
-  <tr><td><kbd>Ctrl+1</kbd></td><td>Repositories</td></tr>
-  <tr><td><kbd>Ctrl+O</kbd></td><td>Add repository</td></tr>
-  <tr><td><kbd>Ctrl+Shift+O</kbd></td><td>Clone</td></tr>
-  <tr><td><kbd>Ctrl+W</kbd></td><td>Close window</td></tr>
-  <tr><td><kbd>Ctrl+,</kbd></td><td>Preferences</td></tr>
-  <tr><td><kbd>F5</kbd></td><td>Refresh</td></tr>
-  <tr><td><kbd>Ctrl+Shift+Down</kbd></td><td>Pull</td></tr>
-  <tr><td><kbd>Ctrl+Shift+Up</kbd></td><td>Push</td></tr>
-  <tr><td><kbd>Ctrl+Alt+F</kbd></td><td>Fetch</td></tr>
-  <tr><td><kbd>Ctrl+T</kbd></td><td>Stage</td></tr>
-  <tr><td><kbd>Ctrl+Shift+T</kbd></td><td>Unstage</td></tr>
-  <tr><td><kbd>Ctrl+Shift+A</kbd></td><td>Stage all</td></tr>
-  <tr><td><kbd>Ctrl+Backspace</kbd></td><td>Discard</td></tr>
-  <tr><td><kbd>Ctrl+K</kbd></td><td>Go to the commit message</td></tr>
-  <tr><td><kbd>Ctrl+Enter</kbd></td><td>Commit, from the message box</td></tr>
-  <tr><td><kbd>Ctrl+Shift+Enter</kbd></td><td>Commit and push, from the message box</td></tr>
-  <tr><td><kbd>Ctrl+Alt+Z</kbd></td><td>Undo last commit</td></tr>
-  <tr><td><kbd>Ctrl+Shift+U</kbd></td><td>Undo last git action</td></tr>
-  <tr><td><kbd>Ctrl+Shift+S</kbd></td><td>Stash</td></tr>
-  <tr><td><kbd>Ctrl+B</kbd></td><td>New branch</td></tr>
-  <tr><td><kbd>Ctrl+M</kbd></td><td>Merge the base branch in</td></tr>
-  <tr><td><kbd>Ctrl+F</kbd></td><td>Filter commits</td></tr>
-  <tr><td><kbd>Ctrl+Shift+F</kbd></td><td>Filter files</td></tr>
-  <tr><td><kbd>Ctrl+Shift+H</kbd></td><td>Search history</td></tr>
-  <tr><td><kbd>Ctrl+Alt+C</kbd></td><td>Copy file path</td></tr>
-  <tr><td><kbd>F6</kbd></td><td>Next change or conflict</td></tr>
-  <tr><td><kbd>Shift+F6</kbd></td><td>Previous change or conflict</td></tr>
-  <tr><td><kbd>Ctrl+Shift+D</kbd></td><td>Switch the changes layout</td></tr>
-  <tr><td><kbd>Ctrl+Shift+W</kbd></td><td>Hide whitespace changes</td></tr>
-</table></div>
-</article>
-
-<article id="help">
-<h2>When something goes wrong</h2>
-<h3 id="help-git">GRM can't find git</h3>
-<p>Install it from <a href="https://git-scm.com/downloads">git-scm.com</a> and restart GRM. If it's already installed, point to it in <strong>Preferences &gt; Git program</strong>.</p>
-<h3 id="help-push">Push was refused</h3>
-<p>Usually someone pushed before you did. Pull, then push again. If the branch is protected, open a pull request instead.</p>
-<h3 id="help-projects">Projects says it needs permission</h3>
-<p>Your sign-in is from before GRM had projects. Sign in to GitHub again.</p>
-<h3 id="help-history">Old commits are missing</h3>
-<p>The graph shows the newest 400 commits. Raise that in <strong>Preferences &gt; Graph</strong>. If you cloned with only recent history, use <strong>Repository &gt; Download Full History</strong>.</p>
-<h3 id="help-lost">My commits disappeared</h3>
-<p>Try <strong>Undo</strong> first. If that doesn't do it, look in <a href="#reflog">Reflog and Lost Commits</a>.</p>
-<h3 id="help-files">Where are my settings?</h3>
-<p>On Windows they're in <code>%APPDATA%\GRM</code>. On Linux they're in <code>~/.config/GRM</code>.</p>
-</article>
-
+<nav class="steps" aria-label="Pages"><span></span><a class="step is-next" href="signing-in.html"><small>Next</small>Signing in</a></nav>
 </main>
 <script src="guide.js"></script>
 </body>

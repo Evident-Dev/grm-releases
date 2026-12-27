@@ -1,56 +1,41 @@
-// Fills the contents from the headings, and marks the one being read
-const list = document.getElementById('contents-list');
-const details = document.getElementById('contents-details');
-const links = new Map();
+// The light and dark button. Without a click, the page follows the system.
+const page = document.documentElement;
+document.getElementById('theme-button').addEventListener('click', () => {
+  page.dataset.theme = page.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', page.dataset.theme); } catch { /* storage can be turned off */ }
+});
 
-function addLink(parent, heading, id) {
-  const item = document.createElement('li');
-  const link = document.createElement('a');
-  link.href = `#${id}`;
-  link.textContent = heading.textContent;
-  item.append(link);
-  parent.append(item);
-  links.set(heading, { link, item });
-  return item;
-}
-
-for (const article of document.querySelectorAll('article[id]')) {
-  const item = addLink(list, article.querySelector('h1, h2'), article.id);
-  const subheadings = article.querySelectorAll('h3[id]');
-  if (!subheadings.length) continue;
-  const sublist = document.createElement('ul');
-  item.append(sublist);
-  for (const heading of subheadings) addLink(sublist, heading, heading.id);
-}
-
-const headings = [...links.keys()];
-let currentHeading = null;
+// Marks the heading being read in the contents
+const contents = document.querySelector('.contents');
+const links = [...contents.querySelectorAll('.is-open li a')];
+const headings = links.map(link => document.getElementById(link.hash.slice(1)));
 
 function markCurrent() {
-  const isAtEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-  const heading = isAtEnd ? headings.at(-1) : headings.findLast(candidate => candidate.getBoundingClientRect().top < 120) || headings[0];
-  if (heading === currentHeading) return;
-  currentHeading = heading;
-  for (const { link, item } of links.values()) {
-    link.removeAttribute('aria-current');
-    item.classList.remove('is-open');
-  }
-  const { link, item } = links.get(heading);
-  link.setAttribute('aria-current', 'true');
-  (item.parentElement === list ? item : item.parentElement.parentElement).classList.add('is-open');
-  // Only the contents scroll, never the page
-  const contents = document.querySelector('.contents');
-  if (getComputedStyle(contents).position !== 'fixed') return;
-  const { top, bottom } = link.getBoundingClientRect();
-  if (top < 60 || bottom > window.innerHeight - 40) contents.scrollTop += top - window.innerHeight / 3;
+  const isAtEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= page.scrollHeight - 2;
+  const current = isAtEnd ? headings.length - 1 : headings.findLastIndex(heading => heading.getBoundingClientRect().top < 120);
+  links.forEach((link, index) => {
+    if (index === current) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+  scrollContentsTo(links[current]);
+}
+
+// Only the contents scroll, never the page
+function scrollContentsTo(link) {
+  if (!link || contents.scrollHeight <= contents.clientHeight) return;
+  const { top, bottom } = contents.getBoundingClientRect();
+  const place = link.getBoundingClientRect();
+  if (place.top < top || place.bottom > bottom) contents.scrollTop += place.top - top - contents.clientHeight / 2;
 }
 
 // On a small screen the contents fold up
+const details = document.getElementById('contents-details');
 const narrowScreen = window.matchMedia('(max-width: 900px)');
 const fitScreen = () => { details.open = !narrowScreen.matches; };
 narrowScreen.addEventListener('change', fitScreen);
-list.addEventListener('click', event => { if (event.target.closest('a') && narrowScreen.matches) details.open = false; });
+details.addEventListener('click', event => { if (event.target.closest('a') && narrowScreen.matches) details.open = false; });
 window.addEventListener('scroll', markCurrent, { passive: true });
 window.addEventListener('resize', markCurrent);
 fitScreen();
+scrollContentsTo(contents.querySelector('[aria-current="page"]'));
 markCurrent();

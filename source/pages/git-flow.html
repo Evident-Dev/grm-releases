@@ -1,0 +1,14 @@
+<h1>Git-Flow</h1>
+<p>Git-Flow is a way of working with set kinds of branches. You don't need to install anything extra, and GRM uses the same settings as the git-flow tool.</p>
+<div class="table"><table>
+  <tr><th>Kind</th><th>Starts from</th><th>Goes into</th><th>Version tag</th></tr>
+  <tr><td>Feature</td><td>develop</td><td>develop</td><td>No</td></tr>
+  <tr><td>Release</td><td>develop</td><td>main and develop</td><td>Yes</td></tr>
+  <tr><td>Hotfix</td><td>main</td><td>main and develop</td><td>Yes</td></tr>
+</table></div>
+<p>Click <strong>Git-Flow</strong> to start a branch. The first time, it asks for your branch names, prefixes and tag prefix.</p>
+<!-- picture: flow-settings | The Git-Flow settings -->
+<p>To wrap one up, pick <strong>Finish</strong>. GRM merges it everywhere it goes and adds the tag. You choose if it also pushes and deletes the branch. Commit or stash your changes first.</p>
+<!-- picture: flow-finish | Finishing a release -->
+<p>If your main branches are protected, use <strong>Pull Request into…</strong> from the same menu instead.</p>
+<p>If a finish stops partway, like for a conflict, a banner lets you <strong>Continue</strong>, <strong>Undo</strong> it, or <strong>Leave as is</strong>. You can't undo it there once it's pushed.</p>

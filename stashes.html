@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stashes · GRM User Guide</title>
+<meta name="description" content="How to install and use GRM, a free desktop git client.">
+<link rel="icon" href="images/icon.png">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="side">
+  <a class="brand" href="index.html"><img src="images/icon.png" alt="" width="28" height="28">GRM User Guide</a>
+  <nav class="contents" aria-label="Contents">
+    <details id="contents-details" open><summary>Contents</summary><ul>
+      <li><a href="index.html">Getting started</a></li>
+      <li><a href="signing-in.html">Signing in</a></li>
+      <li><a href="repositories.html">Repositories</a></li>
+      <li><a href="repository-window.html">The repository window</a></li>
+      <li><a href="changes-and-commits.html">Changes and commits</a></li>
+      <li><a href="undo.html">Undo</a></li>
+      <li><a href="push-and-pull.html">Push, pull and fetch</a></li>
+      <li><a href="branches.html">Branches</a></li>
+      <li><a href="graph-and-history.html">Graph and history</a></li>
+      <li><a href="conflicts.html">Conflicts</a></li>
+      <li class="is-open"><a href="stashes.html" aria-current="page">Stashes</a></li>
+      <li><a href="fixing-history.html">Fixing history</a></li>
+      <li><a href="tags-remotes-folders.html">Tags, remotes and folders</a></li>
+      <li><a href="git-flow.html">Git-Flow</a></li>
+      <li><a href="github-and-forgejo.html">GitHub and Forgejo</a></li>
+      <li><a href="preferences.html">Preferences</a></li>
+      <li><a href="keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      <li><a href="help.html">When something goes wrong</a></li>
+    </ul></details>
+  </nav>
+  <div class="side-buttons">
+    <button type="button" class="theme-button" id="theme-button" aria-label="Switch between light and dark" title="Switch between light and dark">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="download-button" href="https://github.com/Evident-Dev/grm-releases/releases/latest">Download</a>
+  </div>
+</aside>
+<main>
+<article>
+<h1>Stashes</h1>
+<p>A stash puts your changes away so you can do something else. Click <strong>Stash</strong> or press <kbd>Ctrl+Shift+S</kbd>, give it a name, and pick all changes, only the selected files, or only what's staged.</p>
+<figure><a href="images/stash.png"><img src="images/stash.png" width="720" height="370" style="max-width:min(100%, 576px)" alt="The Stash window"></a></figure>
+<p>Stashes are listed in the left panel. Click one to see what's in it, or right-click it:</p>
+<ul>
+  <li><strong>Apply:</strong> brings the changes back and keeps the stash. Double-clicking does this too.</li>
+  <li><strong>Pop:</strong> brings them back and removes the stash.</li>
+  <li><strong>New Branch from Stash…:</strong> puts them on a new branch.</li>
+  <li><strong>Drop…:</strong> deletes the stash. Undo can bring it back.</li>
+</ul>
+<figure><a href="images/stash-open.png"><img src="images/stash-open.png" width="1630" height="413" style="max-width:min(100%, 1304px)" loading="lazy" alt="A stash opened to see what is in it"></a></figure>
+<p>To get back just one file, open the stash, right-click the file and pick <strong>Restore This File</strong>.</p>
+</article>
+<nav class="steps" aria-label="Pages"><a class="step" href="conflicts.html"><small>Back</small>Conflicts</a><a class="step is-next" href="fixing-history.html"><small>Next</small>Fixing history</a></nav>
+</main>
+<script src="guide.js"></script>
+</body>
+</html>

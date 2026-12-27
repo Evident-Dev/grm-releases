@@ -1,0 +1,27 @@
+<h1>Fixing history</h1>
+<h3 id="edit-history">Edit history</h3>
+<p>Clean up your commits before you share them. Right-click the oldest commit you want to change and pick <strong>Edit History from Here…</strong>.</p>
+<!-- picture: edit-history | The Edit history window, with an action beside each commit -->
+<ul>
+  <li><strong>Reorder:</strong> drag commits, or use the arrows.</li>
+  <li><strong>Message:</strong> write a new message.</li>
+  <li><strong>Squash into the one below:</strong> combines two commits.</li>
+  <li><strong>Drop:</strong> removes the commit and its changes.</li>
+  <li><strong>Split:</strong> stops at that commit so you can commit it in parts. Click <strong>Continue</strong> when you're done.</li>
+</ul>
+<p>Nothing happens until you click <strong>Save changes</strong>. Commits marked <strong>Pushed</strong> are already on the remote, so changing those means a force push.</p>
+
+<h3 id="reflog">Find lost commits</h3>
+<p><strong>Branch &gt; Reflog and Lost Commits</strong> lists everywhere your branch has pointed. Pick <strong>Lost</strong> to see only commits that aren't on any branch or tag. Click <strong>New branch here…</strong> to get one back.</p>
+<!-- picture: reflog | The reflog -->
+
+<h3 id="bisect">Bisect</h3>
+<p>Something broke and you don't know when? Bisect finds the commit without checking them all.</p>
+<ol>
+  <li>Find an old commit that worked. Right-click it and pick <strong>Bisect from This Good Commit</strong>.</li>
+  <li>GRM checks out a commit about halfway. Test your project.</li>
+  <li>Click <strong>Good</strong> or <strong>Bad</strong>, or <strong>Skip</strong> if you can't test that one.</li>
+  <li>Keep going until it names the first bad commit.</li>
+  <li>Click <strong>End bisect</strong> to go back to your branch.</li>
+</ol>
+<!-- picture: bisect | Bisect asking if a commit is good or bad -->

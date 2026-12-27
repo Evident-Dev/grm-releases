@@ -1,0 +1,119 @@
+<h1>Preferences</h1>
+<p>Open them with <kbd>Ctrl+,</kbd> or the gear. Changes save right away and apply to every repository. The search box finds a setting by name.</p>
+<!-- picture: preferences | The Preferences window -->
+
+<h3 id="preferences-general">General</h3>
+<!-- picture: preferences-general | The General preferences -->
+<div class="table"><table>
+  <tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr>
+  <tr><td>Theme</td><td>Match system</td><td>Light, dark, or whatever your system uses.</td></tr>
+  <tr><td>Colors</td><td>System accent</td><td>Your system's accent color, or GRM's teal.</td></tr>
+  <tr><td>Dates</td><td>Short</td><td>Short is like <em>Yesterday</em>. Full is like <em>2026-12-18 10:12</em>.</td></tr>
+  <tr><td>Ask before discarding changes</td><td>On</td><td>Leave this on. Discards can't be undone.</td></tr>
+  <tr><td>Reset all preferences</td><td></td><td>Puts every setting back. Your repository list and sign-ins stay.</td></tr>
+</table></div>
+
+<h3 id="preferences-branches">Branches</h3>
+<!-- picture: preferences-branches | The Branches preferences -->
+<div class="table"><table>
+  <tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr>
+  <tr><td>Branch list</td><td>Symbols on the right</td><td>Four looks: symbols on the left in color, on the left in quiet colors, on the right, or in folders.</td></tr>
+  <tr><td>Prefixes</td><td><code>feature/</code> <code>bugfix/</code> <code>hotfix/</code> <code>art/</code> <code>release/</code></td><td>The choices in the New branch window.</td></tr>
+  <tr><td>Branch Name Spaces</td><td>Hyphens</td><td>Turns spaces into hyphens or underscores.</td></tr>
+  <tr><td>Lowercase Branch Names</td><td>On</td><td>Makes new names lowercase.</td></tr>
+  <tr><td>New branches must use a prefix</td><td>On</td><td>Turn it off to get a <strong>No prefix</strong> choice.</td></tr>
+</table></div>
+
+<h3 id="preferences-commits">Commits</h3>
+<!-- picture: preferences-commits | The Commits preferences -->
+<div class="table"><table>
+  <tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr>
+  <tr><td>Start the message with the ticket ID</td><td>On</td><td>Takes it from the branch name.</td></tr>
+  <tr><td>Trim spaces</td><td>On</td><td>Removes extra spaces around your message.</td></tr>
+  <tr><td>Message length guide</td><td>72</td><td>Where the count changes color. 0 turns it off.</td></tr>
+  <tr><td>Make Commit and push the main button</td><td>Off</td><td>Swaps the two commit buttons.</td></tr>
+</table></div>
+
+<h3 id="preferences-remote">Pull and push</h3>
+<!-- picture: preferences-remote | The Pull and push preferences -->
+<div class="table"><table>
+  <tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr>
+  <tr><td>When pulling</td><td>Merge</td><td>Merge remote changes, or rebase your commits on top of them.</td></tr>
+  <tr><td>Stash uncommitted changes while pulling</td><td>On</td><td>Puts your changes away during a pull, then brings them back.</td></tr>
+  <tr><td>Allow force push</td><td>Off</td><td>See <a href="#force-push">Force push</a>.</td></tr>
+</table></div>
+
+<h3 id="preferences-password">Protected actions</h3>
+<p>Set a password and GRM asks for it before the actions you tick. It's there to stop mistakes, like pushing when you didn't mean to. It doesn't lock anyone out, since it can be changed right there without the old one.</p>
+<!-- picture: preferences-password | The Protected actions preferences -->
+<div class="table"><table>
+  <tr><th>Action</th><th>Starts as</th></tr>
+  <tr><td>Push</td><td>Ticked</td></tr>
+  <tr><td>Force push</td><td>Ticked</td></tr>
+  <tr><td>Merge branches</td><td>Ticked</td></tr>
+  <tr><td>Merge pull requests</td><td>Ticked</td></tr>
+  <tr><td>Rebase, which includes editing history</td><td>Off</td></tr>
+  <tr><td>Reset a branch or undo a commit</td><td>Off</td></tr>
+  <tr><td>Discard changes, drop stashes or remove worktrees</td><td>Off</td></tr>
+  <tr><td>Delete branches and tags</td><td>Off</td></tr>
+</table></div>
+<p>None of this does anything until you set a password. It needs at least 4 characters. <strong>How often to ask</strong> can be every time, once an hour, once a day or never.</p>
+
+<h3 id="preferences-fetch">Fetch and refresh</h3>
+<!-- picture: preferences-refresh | The Fetch and refresh preferences -->
+<div class="table"><table>
+  <tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr>
+  <tr><td>Fetch in the background</td><td>Every 5 minutes</td><td>Off, or every 1, 5, 15 or 30 minutes.</td></tr>
+  <tr><td>Remove branches deleted on the remote</td><td>On</td><td>Clears old remote branches off your list. Your local ones stay.</td></tr>
+  <tr><td>Fetch every remote</td><td>Off</td><td>Checks all your remotes, not only <code>origin</code>.</td></tr>
+  <tr><td>Refresh files in the background</td><td>On</td><td>Keeps the file list current while you're in another app.</td></tr>
+</table></div>
+
+<h3 id="preferences-notifications">Notifications</h3>
+<!-- picture: preferences-notifications | The Notifications preferences -->
+<div class="table"><table>
+  <tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr>
+  <tr><td>Reviews</td><td>On</td><td>Someone reviews your pull request, or wants you to review theirs.</td></tr>
+  <tr><td>Failed checks</td><td>On</td><td>A check fails on your pull request.</td></tr>
+</table></div>
+<p>Click a notification to open the pull request. GRM looks each time it fetches, for repositories you have open. If background fetch is off, you'll only hear about things when you fetch yourself.</p>
+
+<h3 id="preferences-graph">Graph</h3>
+<!-- picture: preferences-graph | The Graph preferences -->
+<div class="table"><table>
+  <tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr>
+  <tr><td>Layout</td><td>Compact</td><td>Compact or expanded.</td></tr>
+  <tr><td>Show author pictures</td><td>On</td><td>Pictures from GitHub, or initials.</td></tr>
+  <tr><td>Commits to show</td><td>400</td><td>From 50 to 5000. More takes longer to load.</td></tr>
+</table></div>
+
+<h3 id="preferences-changes">Changes view</h3>
+<!-- picture: preferences-diff | The Changes view preferences -->
+<div class="table"><table>
+  <tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr>
+  <tr><td>Layout</td><td>Connected</td><td>Connected, side by side or unified.</td></tr>
+  <tr><td>Color code by language</td><td>On</td><td>Colors in changes, blame and Code.</td></tr>
+  <tr><td>Hide whitespace changes</td><td>Off</td><td>Same as the Whitespace button.</td></tr>
+  <tr><td>Unchanged lines around each change</td><td>3</td><td>From 0 to 50.</td></tr>
+  <tr><td>Font size</td><td>12.5</td><td>From 9 to 22.</td></tr>
+</table></div>
+
+<h3 id="preferences-git">Git program</h3>
+<!-- picture: preferences-git | The Git program preferences -->
+<div class="table"><table>
+  <tr><th>Setting</th><th>Starts as</th><th>What it does</th></tr>
+  <tr><td>Git program</td><td>Automatic</td><td>Only set this if GRM can't find git, or you have more than one.</td></tr>
+  <tr><td>Editor command</td><td><code>code</code></td><td>What <strong>Tools &gt; Open in Editor</strong> runs. <code>code</code> is Visual Studio Code.</td></tr>
+</table></div>
+
+<h3 id="preferences-identity">Git identity</h3>
+<p>These save to git's own settings on your computer, so they also change what the command line and other git apps use.</p>
+<!-- picture: preferences-identity | The Git identity preferences -->
+<div class="table"><table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td>Name and Email</td><td>What goes on your commits. Use an email that's on your GitHub account so commits link to you.</td></tr>
+  <tr><td>Default branch for new repositories</td><td>The branch git starts with when you make a repository from the command line.</td></tr>
+  <tr><td>Line endings</td><td>If git converts between Windows and Unix line endings. Leave it alone unless your team says otherwise.</td></tr>
+  <tr><td>Sign every commit</td><td>Proves commits came from you. You need a signing key set up first.</td></tr>
+  <tr><td>Signing format, key and program</td><td>GPG, SSH or X.509, which key to use, and the program that signs.</td></tr>
+</table></div>

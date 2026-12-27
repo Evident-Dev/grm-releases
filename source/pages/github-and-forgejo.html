@@ -1,0 +1,81 @@
+<h1>GitHub and Forgejo</h1>
+<p>These tabs only show up when the repository has them, and they keep themselves up to date while they're open.</p>
+<div class="table"><table>
+  <tr><th>Tab</th><th>GitHub</th><th>Forgejo</th></tr>
+  <tr><td>Issues</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Pull requests</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Wiki</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Repository settings</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Projects</td><td>Yes</td><td>Link to the website</td></tr>
+  <tr><td>Actions</td><td>Yes</td><td>No</td></tr>
+  <tr><td>Agents</td><td>Yes</td><td>No</td></tr>
+  <tr><td>Security and quality</td><td>Yes</td><td>No</td></tr>
+  <tr><td>Insights</td><td>Yes</td><td>No</td></tr>
+  <tr><td>Packages</td><td>No</td><td>Yes</td></tr>
+  <tr><td>Activity</td><td>No</td><td>Yes</td></tr>
+</table></div>
+
+<h3 id="code">Code</h3>
+<p>Browse the files on your current branch, with readmes, history and blame. It shows what's committed, not your unsaved changes. This one works without GitHub or Forgejo.</p>
+<!-- picture: tab-code | The Code tab -->
+
+<h3 id="pull-requests">Pull requests</h3>
+<p>Push your branch, then click the plus to open a pull request into the base branch. Tick <strong>Draft</strong> if it isn't ready.</p>
+<!-- picture: new-pull-request | The New pull request window -->
+<!-- picture: tab-pull-request | A pull request with its conversation and the merge button -->
+<ul>
+  <li><strong>Review:</strong> open <strong>Files changed</strong> and click a line number to comment on it. <strong>Comment now</strong> posts it. <strong>Add to review</strong> holds it until you approve, request changes or comment.</li>
+  <li><strong>Try it:</strong> <strong>Check out</strong> puts the pull request's branch on your computer.</li>
+  <li><strong>Merge:</strong> pick merge commit, squash or rebase. GRM tells you if something's in the way, like conflicts or a missing review.</li>
+  <li><strong>Change it:</strong> edit the title, description, target branch, reviewers, assignees and labels. Close it, reopen it, or switch it to a draft.</li>
+  <li><strong>After merging:</strong> delete the branch from the remote with <strong>Delete branch…</strong>.</li>
+</ul>
+<!-- picture: tab-pull-files | Commenting on a line in Files changed -->
+
+<h3 id="issues">Issues</h3>
+<p>Read, open, comment on, edit and close issues. <strong>Start a branch…</strong> makes a branch already named after the issue.</p>
+<!-- picture: tab-issues | The Issues tab -->
+
+<h3 id="actions">Actions</h3>
+<p>See your workflow runs with their jobs, steps and logs. The log opens at the first error. Re-run everything or only what failed, or cancel a run. The plus starts a workflow by hand, if it's set up to allow that.</p>
+<!-- picture: tab-actions | A failed workflow run, with its log -->
+
+<h3 id="projects">Projects</h3>
+<p>Work with the GitHub project boards linked to the repository. Drag cards between columns, add drafts, issues and pull requests, and click a card to change its fields. The menu on a project lets you edit, copy, unlink, close or delete it, change its fields, and bring back archived items. A board shows its first 500 items.</p>
+<!-- picture: tab-projects | A project board -->
+<!-- picture: project-card | Changing a card -->
+
+<h3 id="wiki">Wiki</h3>
+<p>Read, write, rename and delete pages, with a preview. <strong>History</strong> shows older versions and lets you restore one. On GitHub, you have to make the first page on the website.</p>
+<!-- picture: tab-wiki | A wiki page -->
+<!-- picture: wiki-edit | Editing a wiki page -->
+
+<h3 id="other-tabs">The smaller tabs</h3>
+<ul>
+  <li><strong>Agents:</strong> tasks for GitHub's coding agents. See how they're doing, or start one.</li>
+  <li><strong>Security and quality:</strong> open alerts from GitHub.</li>
+  <li><strong>Insights:</strong> commits, visitors, clones, contributors and languages.</li>
+  <li><strong>Packages:</strong> packages on Forgejo linked to the repository.</li>
+  <li><strong>Activity:</strong> what people have been doing in a Forgejo repository.</li>
+</ul>
+<!-- picture: tab-agents | The Agents tab -->
+<!-- picture: tab-security | The Security and quality tab -->
+<!-- picture: tab-insights | The Insights tab -->
+
+<h3 id="repository-settings">Repository settings</h3>
+<p>These change the repository on GitHub or Forgejo for everyone, not just you. You only get this tab if you're an admin of the repository. What's in it depends on the site.</p>
+<!-- picture: settings-general | The general settings -->
+<div class="table"><table>
+  <tr><th>Section</th><th>What's in it</th></tr>
+  <tr><td>General</td><td>Description, website, topics, default branch, which features are on, and how pull requests get merged.</td></tr>
+  <tr><td>Collaborators</td><td>Who has access, and their role.</td></tr>
+  <tr><td>Branch rules</td><td>Protect branches: needed approvals, checks that must pass, and who can push.</td></tr>
+  <tr><td>Webhooks</td><td>Tell another service when something happens.</td></tr>
+  <tr><td>Deploy keys</td><td>Keys that let a server read, or write to, this one repository.</td></tr>
+  <tr><td>Secrets and variables</td><td>Values for your workflows. You can replace a secret, but not read it back.</td></tr>
+  <tr><td>Danger zone</td><td>Rename, make public or private, transfer, archive or delete the repository.</td></tr>
+</table></div>
+<!-- picture: settings-rule | Adding a branch rule -->
+<!-- picture: settings-secrets | Secrets and variables -->
+<!-- picture: settings-danger | The danger zone -->
+<p class="warning">Deleting a repository here deletes it for everyone and can't be undone. The folder on your computer stays.</p>

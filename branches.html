@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Branches · GRM User Guide</title>
+<meta name="description" content="How to install and use GRM, a free desktop git client.">
+<link rel="icon" href="images/icon.png">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="side">
+  <a class="brand" href="index.html"><img src="images/icon.png" alt="" width="28" height="28">GRM User Guide</a>
+  <nav class="contents" aria-label="Contents">
+    <details id="contents-details" open><summary>Contents</summary><ul>
+      <li><a href="index.html">Getting started</a></li>
+      <li><a href="signing-in.html">Signing in</a></li>
+      <li><a href="repositories.html">Repositories</a></li>
+      <li><a href="repository-window.html">The repository window</a></li>
+      <li><a href="changes-and-commits.html">Changes and commits</a></li>
+      <li><a href="undo.html">Undo</a></li>
+      <li><a href="push-and-pull.html">Push, pull and fetch</a></li>
+      <li class="is-open"><a href="branches.html" aria-current="page">Branches</a><ul><li><a href="#branch-list">The branch list</a></li><li><a href="#new-branch">New branch</a></li><li><a href="#merge">Merge and rebase</a></li><li><a href="#delete-branch">Rename and delete</a></li><li><a href="#cleanup">Cleanup Branches</a></li></ul></li>
+      <li><a href="graph-and-history.html">Graph and history</a></li>
+      <li><a href="conflicts.html">Conflicts</a></li>
+      <li><a href="stashes.html">Stashes</a></li>
+      <li><a href="fixing-history.html">Fixing history</a></li>
+      <li><a href="tags-remotes-folders.html">Tags, remotes and folders</a></li>
+      <li><a href="git-flow.html">Git-Flow</a></li>
+      <li><a href="github-and-forgejo.html">GitHub and Forgejo</a></li>
+      <li><a href="preferences.html">Preferences</a></li>
+      <li><a href="keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      <li><a href="help.html">When something goes wrong</a></li>
+    </ul></details>
+  </nav>
+  <div class="side-buttons">
+    <button type="button" class="theme-button" id="theme-button" aria-label="Switch between light and dark" title="Switch between light and dark">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="download-button" href="https://github.com/Evident-Dev/grm-releases/releases/latest">Download</a>
+  </div>
+</aside>
+<main>
+<article>
+<h1>Branches</h1>
+<h3 id="branch-list">The branch list</h3>
+<p>Double-click a branch to check it out. Branches that are only on the remote fold up at the bottom of the list, and checking one out makes you a local copy.</p>
+<p>The symbols beside each branch:</p>
+<ul>
+  <li><strong>Up arrow and a number:</strong> commits to push.</li>
+  <li><strong>Down arrow and a number:</strong> commits to pull.</li>
+  <li><strong>Computer:</strong> only on your computer.</li>
+  <li><strong>Crossed-out cloud:</strong> it was deleted on the remote.</li>
+  <li><strong>Nothing:</strong> up to date.</li>
+</ul>
+<figure><a href="images/branch-list.png"><img src="images/branch-list.png" width="375" height="711" style="max-width:min(100%, 300px)" alt="The left panel with branches, stashes, tags, remotes and worktrees"></a></figure>
+<p>There are four looks for this list in <strong>Preferences &gt; Branches</strong>, including one that sorts branches into folders.</p>
+
+<h3 id="new-branch">New branch</h3>
+<p>Click <strong>New branch</strong> or press <kbd>Ctrl+B</kbd>. Pick a prefix, type a name however you like, and GRM cleans it up. <code>HT-172 Milestone report</code> becomes <code>feature/ht-172-milestone-report</code>. It starts from the base branch unless you pick your current one.</p>
+<figure><a href="images/new-branch.png"><img src="images/new-branch.png" width="720" height="454" style="max-width:min(100%, 576px)" loading="lazy" alt="The New branch window, showing how the name gets cleaned up"></a></figure>
+<p>To start from an older commit, right-click the commit and pick <strong>New Branch Here…</strong>.</p>
+
+<h3 id="merge">Merge and rebase</h3>
+<p>The <strong>Merge</strong> button brings another branch into yours. <strong>Rebase</strong> moves your commits on top of another branch.</p>
+<figure><a href="images/merge.png"><img src="images/merge.png" width="720" height="289" style="max-width:min(100%, 576px)" loading="lazy" alt="Picking a branch to merge"></a></figure>
+<p>You can also drag:</p>
+<ul>
+  <li>A branch onto a branch, to merge or rebase.</li>
+  <li>A commit onto a local branch, to cherry-pick it there.</li>
+</ul>
+<p>A menu always asks what you want, so a slip of the mouse won't do anything. If it has to switch branches first, the menu says so.</p>
+
+<h3 id="delete-branch">Rename and delete</h3>
+<p>Both are in the right-click menu. You can only rename the branch you're on, and only delete one you're not on. GRM asks a second time if the branch isn't merged.</p>
+
+<h3 id="cleanup">Cleanup Branches</h3>
+<p><strong>Local &gt; Cleanup Branches…</strong> finds local branches that are merged and already gone from the remote. That includes squash and rebase merges. You see the list first and untick any you want to keep.</p>
+<figure><a href="images/cleanup.png"><img src="images/cleanup.png" width="720" height="279" style="max-width:min(100%, 576px)" loading="lazy" alt="The list of merged branches to delete"></a></figure>
+</article>
+<nav class="steps" aria-label="Pages"><a class="step" href="push-and-pull.html"><small>Back</small>Push, pull and fetch</a><a class="step is-next" href="graph-and-history.html"><small>Next</small>Graph and history</a></nav>
+</main>
+<script src="guide.js"></script>
+</body>
+</html>

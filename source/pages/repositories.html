@@ -1,0 +1,32 @@
+<h1>Repositories</h1>
+<p>GRM opens to your list of repositories. Click one to open it. Each repository gets its own window, so you can have several open. Get back to the list any time with <kbd>Ctrl+1</kbd>.</p>
+<p>The icon beside each one shows if it's on GitHub, Forgejo, some other remote, or only on your computer. The X takes it off the list. It doesn't delete anything.</p>
+<!-- picture: repositories | The repository list -->
+
+<h3 id="add">Add a folder you already have</h3>
+<p>Click <strong>Add repository</strong> and pick the folder.</p>
+
+<h3 id="create">Make a new repository</h3>
+<p>Add a folder that doesn't have git yet, and GRM offers to set it up:</p>
+<ul>
+  <li><strong>Default branch:</strong> <code>main</code> unless you change it.</li>
+  <li><strong>Ignore file:</strong> a ready-made <code>.gitignore</code> for Unreal Engine, Unity, Godot, Visual Studio or Node. GRM picks one if it recognizes your project.</li>
+  <li><strong>Large files:</strong> tracks art, audio and models with Git LFS. On Unreal projects, it also makes assets lockable so two people don't edit the same one.</li>
+  <li><strong>First commit:</strong> commits everything in the folder.</li>
+  <li><strong>GitHub:</strong> publishes it to your account or an organization, private by default. This needs the first commit.</li>
+</ul>
+<!-- picture: new-repository | Setting up a folder that has no git yet -->
+<p>Already have the repository online? Pick <strong>Connect to GitHub</strong> instead. Files in the folder stay, and show up as changes.</p>
+
+<h3 id="clone">Clone</h3>
+<p>Click <strong>Clone…</strong> or press <kbd>Ctrl+Shift+O</kbd>. Paste an address, or click <strong>GitHub</strong> or <strong>Forgejo</strong> to search your own repositories by name. Pick where it goes and click <strong>Clone</strong>.</p>
+
+<h3 id="large">Large repositories</h3>
+<p>Open <strong>Large repository</strong> in the Clone window if you don't want the whole thing:</p>
+<ul>
+  <li><strong>History:</strong> everything, or only the latest 1, 100 or 1000 commits.</li>
+  <li><strong>Only these folders:</strong> folder names with commas between them. Files at the top level always come along.</li>
+  <li><strong>Download older versions of files only when needed:</strong> a faster clone, but looking at old files needs a connection.</li>
+</ul>
+<!-- picture: clone | The Clone window with the large repository options open -->
+<p>You can change your mind later. <strong>Repository &gt; Choose Folders…</strong> changes which folders you have, and <strong>Repository &gt; Download Full History</strong> gets the rest of the commits.</p>

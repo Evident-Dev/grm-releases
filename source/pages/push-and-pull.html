@@ -1,0 +1,13 @@
+<h1>Push, pull and fetch</h1>
+<h3 id="push">Push</h3>
+<p><strong>Push</strong> sends your commits. The number on it is how many are waiting. On a new branch it says <strong>Publish</strong>, and puts the branch on the remote for the first time.</p>
+
+<h3 id="pull">Pull</h3>
+<p><strong>Pull</strong> gets everyone else's commits. By default it merges them in and stashes your uncommitted changes while it works. You can switch it to rebase in Preferences.</p>
+
+<h3 id="fetch">Fetch</h3>
+<p><strong>Fetch</strong> only checks what's new, without changing your files. GRM does it by itself every 5 minutes.</p>
+
+<h3 id="force-push">Force push</h3>
+<p>This replaces the remote branch with yours. You need it after changing commits that were already pushed. It's off until you turn it on in <strong>Preferences &gt; Pull and push</strong>.</p>
+<p>GRM never force pushes your base branch, and it stops if someone else pushed since your last fetch.</p>

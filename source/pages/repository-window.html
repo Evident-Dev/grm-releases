@@ -1,0 +1,21 @@
+<h1>The repository window</h1>
+<ul>
+  <li><strong>Far left:</strong> the tabs. Changes and Code are always there. The rest depends on what the repository has on GitHub or Forgejo.</li>
+  <li><strong>Top:</strong> the main buttons, and the branch you're on.</li>
+  <li><strong>Left panel:</strong> branches, stashes, tags, remotes, worktrees and submodules.</li>
+  <li><strong>Middle:</strong> the graph of commits.</li>
+  <li><strong>Right panel:</strong> your changed files and the commit box.</li>
+  <li><strong>Bottom:</strong> the changes in whatever file or commit you clicked.</li>
+</ul>
+<!-- picture: main | The whole repository window -->
+<p>Drag the lines between panels to resize them. Double-click the ones beside the graph to reset them. GRM remembers the size and place of each repository's window.</p>
+<p>Right-click things. Files, commits, branches, stashes, tags, remotes, worktrees and submodules all have their own menu.</p>
+
+<h3 id="palette">Command palette</h3>
+<p>Press <kbd>Ctrl+Shift+P</kbd> and type part of a command or a branch name. Arrow keys move, <kbd>Enter</kbd> runs it. The last few you used come first.</p>
+<!-- picture: palette | The command palette, searching for stash -->
+
+<h3 id="base">The base branch banner</h3>
+<p>The base branch is the one your work goes back into. GRM uses <code>develop</code> if there is one, or else the remote's default branch.</p>
+<p>When the base branch gets new commits, a yellow banner tells you how many, and if any of them touch files you've changed. You can merge or rebase right from the banner. To use another base, go to <strong>Branch &gt; Set Base Branch…</strong>.</p>
+<!-- picture: banner | The banner that says develop has new commits -->

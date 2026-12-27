@@ -1,0 +1,39 @@
+<h1>Getting started</h1>
+<p>GRM (Git Repo Manager) is a free desktop git client. It does the everyday stuff like staging, committing and pushing, plus the stuff you'd normally go to the command line or the GitHub website for.</p>
+<p>It uses the git you already have, so your logins, hooks and config all still work. GRM talks straight to GitHub or your Forgejo server. There's no GRM account, and your code doesn't go through a server of ours.</p>
+<!-- picture: main | A repository open in GRM: branches on the left, the graph in the middle, changed files on the right and the changes at the bottom -->
+
+<h3 id="need">What you need</h3>
+<ul>
+  <li><a href="https://git-scm.com/downloads">Git</a> installed. GRM doesn't come with it. If it's missing, setup gives you a download button.</li>
+  <li><a href="https://git-lfs.com">Git LFS</a>, only if your repositories use it.</li>
+  <li>A GitHub or Forgejo account if you want pull requests, issues and the rest. Everything local works without one.</li>
+</ul>
+
+<h3 id="install">Install</h3>
+<p>Get the installer from the <a href="https://github.com/Evident-Dev/grm-releases/releases">Releases page</a>.</p>
+<p><strong>Windows:</strong> run the <code>.exe</code>. It installs just for you, so it doesn't need an admin password. GRM isn't signed yet, so Windows may say it doesn't know the publisher. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+<p><strong>Linux:</strong> use the <code>.deb</code> on Ubuntu, Debian and Mint. Use the <code>.AppImage</code> on anything else. You may have to mark the AppImage as executable before it opens.</p>
+
+<h3 id="setup">First-time setup</h3>
+<p>The first time you open GRM, it walks you through five steps. You can skip any of them and change it all later in Preferences.</p>
+<ol>
+  <li><strong>Sign in:</strong> GitHub, Forgejo, both or neither.</li>
+  <li><strong>Commit info:</strong> the name and email that go on your commits.</li>
+  <li><strong>Branch names:</strong> the prefixes you use, and how names get cleaned up.</li>
+  <li><strong>Protected actions:</strong> an optional password before things like pushing and merging.</li>
+  <li><strong>Theme:</strong> light, dark or whatever your system uses.</li>
+</ol>
+<!-- picture: setup-signin | The sign in step of setup -->
+<!-- picture: setup-commit | The commit info step -->
+<!-- picture: setup-branches | The branch names step -->
+<!-- picture: setup-protected | The protected actions step -->
+<!-- picture: setup-theme | The theme step -->
+<p>To go through it again, use <strong>Help &gt; Run Setup Again</strong>.</p>
+
+<h3 id="updates">Updates</h3>
+<p>GRM looks for a new version when it starts. You can also use <strong>Help &gt; Check for Updates</strong>, or run a newer installer over the old one. Your settings and repository list stay.</p>
+<p><strong>Help &gt; What's New</strong> has the changes in each version.</p>
+
+<h3 id="tray">Closing and quitting</h3>
+<p>Closing the last window doesn't quit GRM. It stays in the tray by the clock. Right-click the tray icon to quit, check for updates or turn on <strong>Start at login</strong>.</p>

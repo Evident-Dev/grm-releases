@@ -1,0 +1,24 @@
+<h1>Signing in</h1>
+<h3 id="github">GitHub</h3>
+<ol>
+  <li>Click <strong>Sign in with GitHub</strong>. GRM shows you a code.</li>
+  <li>Click <strong>Open GitHub</strong>. This copies the code and opens the page in your browser.</li>
+  <li>Paste the code and approve it. GRM signs in by itself after that.</li>
+</ol>
+<!-- picture: github-code | The code to enter on GitHub -->
+<p>If an organization's repositories are missing, go to <strong>Preferences &gt; GitHub account</strong> and click <strong>Manage access</strong>. Some organizations need an owner to approve GRM first.</p>
+<!-- picture: preferences-github | The GitHub account in Preferences, with the Manage access button -->
+
+<h3 id="forgejo">Forgejo</h3>
+<p>You can sign in to more than one server.</p>
+<ol>
+  <li>Click <strong>Sign in to Forgejo</strong> and enter the server's address.</li>
+  <li>Click <strong>Get token</strong>. The server's token page opens in your browser.</li>
+  <li>Make a token with repository and issue set to <strong>read and write</strong>, and user and package set to <strong>read</strong>.</li>
+  <li>Paste it into GRM and click <strong>Sign in</strong>.</li>
+</ol>
+<!-- picture: forgejo-signin | The Forgejo sign in window -->
+<p>Cloning, pulling and pushing use this sign-in too, so git won't ask you again.</p>
+
+<h3 id="sign-out">Signing out</h3>
+<p>Go to <strong>Preferences</strong> and pick <strong>GitHub account</strong> or <strong>Forgejo servers</strong>. Sign-ins are encrypted on your computer.</p>

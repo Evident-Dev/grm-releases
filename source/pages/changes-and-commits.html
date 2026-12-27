@@ -1,0 +1,62 @@
+<h1>Changes and commits</h1>
+<h3 id="staging">Staging</h3>
+<p>Staged files go into your next commit. Unstaged ones don't.</p>
+<ul>
+  <li><strong>One file:</strong> tick its box.</li>
+  <li><strong>Several files:</strong> click the first, then <kbd>Shift</kbd>+click the last. <kbd>Ctrl</kbd>+click adds or removes one. Then stage, unstage, discard, stash or lock them all together.</li>
+  <li><strong>One change in a file:</strong> click <strong>Stage this change</strong> above it.</li>
+  <li><strong>Only some lines:</strong> click or drag the line numbers, then click <strong>Stage lines</strong> at the top. <kbd>Shift</kbd>+click picks a range, and <kbd>Esc</kbd> clears it.</li>
+</ul>
+<!-- picture: several-files | Three files selected, with a button to stage them together -->
+<!-- picture: lines | Picked lines in a file, with a button to stage only those -->
+<p>To unstage a change or lines, do the same thing on the staged file. Picking lines doesn't work while whitespace changes are hidden.</p>
+
+<h3 id="letters">What the letters mean</h3>
+<div class="table"><table>
+  <tr><th>Letter</th><th>Meaning</th></tr>
+  <tr><td>A</td><td>Added, or a new file</td></tr>
+  <tr><td>M</td><td>Modified</td></tr>
+  <tr><td>D</td><td>Deleted</td></tr>
+  <tr><td>R</td><td>Renamed or moved</td></tr>
+  <tr><td>C</td><td>Copied</td></tr>
+  <tr><td>U</td><td>Has a conflict</td></tr>
+  <tr><td>T</td><td>Type changed, like a file that became a link</td></tr>
+</table></div>
+<p>The <strong>?</strong> next to Files shows this list in the app.</p>
+<!-- picture: letters | The letters and what they mean, in the app -->
+
+<h3 id="commit">Committing</h3>
+<p>Write a message, add comments if you need them, and click <strong>Commit</strong>. In either box, <kbd>Ctrl+Enter</kbd> commits and <kbd>Ctrl+Shift+Enter</kbd> commits and pushes.</p>
+<!-- picture: commit-form | The commit box -->
+<ul>
+  <li><strong>Amend last commit</strong> adds what's staged to your last commit, or just changes its message.</li>
+  <li>If your branch has a ticket ID in it, like <code>feature/ht-172-report</code>, GRM starts the message with <code>HT-172</code>. You can turn that off.</li>
+  <li>The count above the box turns a different color past 72 characters. It's only a guide.</li>
+</ul>
+
+<h3 id="discard">Discarding</h3>
+<p><strong>Discard</strong> throws away your changes to the selected files. A new file gets deleted.</p>
+<p class="warning">Undo can't bring back discarded changes. If you're not sure, stash them instead.</p>
+
+<h3 id="diff">Looking at changes</h3>
+<p>Pick a layout at the top of the changes panel:</p>
+<ul>
+  <li><strong>Unified:</strong> old and new lines in one column.</li>
+  <li><strong>Side by side:</strong> old on the left, new on the right, with gaps so they line up.</li>
+  <li><strong>Connected:</strong> also side by side, but with curved bands joining each change instead of gaps.</li>
+</ul>
+<p><kbd>F6</kbd> and <kbd>Shift+F6</kbd> jump between changes. The <strong>Whitespace</strong> button hides changes that are only spaces. Code is colored for more than 200 languages.</p>
+<!-- picture: diff-unified | Unified -->
+<!-- picture: diff-side | Side by side -->
+<!-- picture: diff-connected | Connected -->
+
+<h3 id="images">Comparing images</h3>
+<p>Changed images show side by side, with a slider, faded over each other, or as only the difference. It works with the usual web formats plus Targa (<code>.tga</code>) and Photoshop (<code>.psd</code>), and with images in Git LFS.</p>
+<!-- picture: image-side | Two versions of an image, side by side -->
+<!-- picture: image-slider | The same image with the slider -->
+
+<h3 id="ignore">Ignoring files</h3>
+<p>Right-click a new file and pick <strong>Add to .gitignore</strong>. <strong>Repository &gt; Edit .gitignore</strong> opens the whole file.</p>
+
+<h3 id="locks">Locking files</h3>
+<p>If the repository uses Git LFS, you get <strong>Lock</strong> and <strong>Unlock</strong> buttons. Lock a file before you work on it so nobody else changes it. Each locked file shows who has it, and you can't stage one that someone else locked.</p>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub and Forgejo · GRM User Guide</title>
+<meta name="description" content="How to install and use GRM, a free desktop git client.">
+<link rel="icon" href="images/icon.png">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="side">
+  <a class="brand" href="index.html"><img src="images/icon.png" alt="" width="28" height="28">GRM User Guide</a>
+  <nav class="contents" aria-label="Contents">
+    <details id="contents-details" open><summary>Contents</summary><ul>
+      <li><a href="index.html">Getting started</a></li>
+      <li><a href="signing-in.html">Signing in</a></li>
+      <li><a href="repositories.html">Repositories</a></li>
+      <li><a href="repository-window.html">The repository window</a></li>
+      <li><a href="changes-and-commits.html">Changes and commits</a></li>
+      <li><a href="undo.html">Undo</a></li>
+      <li><a href="push-and-pull.html">Push, pull and fetch</a></li>
+      <li><a href="branches.html">Branches</a></li>
+      <li><a href="graph-and-history.html">Graph and history</a></li>
+      <li><a href="conflicts.html">Conflicts</a></li>
+      <li><a href="stashes.html">Stashes</a></li>
+      <li><a href="fixing-history.html">Fixing history</a></li>
+      <li><a href="tags-remotes-folders.html">Tags, remotes and folders</a></li>
+      <li><a href="git-flow.html">Git-Flow</a></li>
+      <li class="is-open"><a href="github-and-forgejo.html" aria-current="page">GitHub and Forgejo</a><ul><li><a href="#code">Code</a></li><li><a href="#pull-requests">Pull requests</a></li><li><a href="#issues">Issues</a></li><li><a href="#actions">Actions</a></li><li><a href="#projects">Projects</a></li><li><a href="#wiki">Wiki</a></li><li><a href="#other-tabs">The smaller tabs</a></li><li><a href="#repository-settings">Repository settings</a></li></ul></li>
+      <li><a href="preferences.html">Preferences</a></li>
+      <li><a href="keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      <li><a href="help.html">When something goes wrong</a></li>
+    </ul></details>
+  </nav>
+  <div class="side-buttons">
+    <button type="button" class="theme-button" id="theme-button" aria-label="Switch between light and dark" title="Switch between light and dark">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="download-button" href="https://github.com/Evident-Dev/grm-releases/releases/latest">Download</a>
+  </div>
+</aside>
+<main>
+<article>
+<h1>GitHub and Forgejo</h1>
+<p>These tabs only show up when the repository has them, and they keep themselves up to date while they're open.</p>
+<div class="table"><table>
+  <tr><th>Tab</th><th>GitHub</th><th>Forgejo</th></tr>
+  <tr><td>Issues</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Pull requests</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Wiki</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Repository settings</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Projects</td><td>Yes</td><td>Link to the website</td></tr>
+  <tr><td>Actions</td><td>Yes</td><td>No</td></tr>
+  <tr><td>Agents</td><td>Yes</td><td>No</td></tr>
+  <tr><td>Security and quality</td><td>Yes</td><td>No</td></tr>
+  <tr><td>Insights</td><td>Yes</td><td>No</td></tr>
+  <tr><td>Packages</td><td>No</td><td>Yes</td></tr>
+  <tr><td>Activity</td><td>No</td><td>Yes</td></tr>
+</table></div>
+
+<h3 id="code">Code</h3>
+<p>Browse the files on your current branch, with readmes, history and blame. It shows what's committed, not your unsaved changes. This one works without GitHub or Forgejo.</p>
+<figure><a href="images/tab-code.png"><img src="images/tab-code.png" width="1360" height="720" style="max-width:min(100%, 1360px)" alt="The Code tab"></a></figure>
+
+<h3 id="pull-requests">Pull requests</h3>
+<p>Push your branch, then click the plus to open a pull request into the base branch. Tick <strong>Draft</strong> if it isn't ready.</p>
+<figure><a href="images/new-pull-request.png"><img src="images/new-pull-request.png" width="720" height="554" style="max-width:min(100%, 576px)" loading="lazy" alt="The New pull request window"></a></figure>
+<figure><a href="images/tab-pull-request.png"><img src="images/tab-pull-request.png" width="1360" height="800" style="max-width:min(100%, 1360px)" loading="lazy" alt="A pull request with its conversation and the merge button"></a></figure>
+<ul>
+  <li><strong>Review:</strong> open <strong>Files changed</strong> and click a line number to comment on it. <strong>Comment now</strong> posts it. <strong>Add to review</strong> holds it until you approve, request changes or comment.</li>
+  <li><strong>Try it:</strong> <strong>Check out</strong> puts the pull request's branch on your computer.</li>
+  <li><strong>Merge:</strong> pick merge commit, squash or rebase. GRM tells you if something's in the way, like conflicts or a missing review.</li>
+  <li><strong>Change it:</strong> edit the title, description, target branch, reviewers, assignees and labels. Close it, reopen it, or switch it to a draft.</li>
+  <li><strong>After merging:</strong> delete the branch from the remote with <strong>Delete branch…</strong>.</li>
+</ul>
+<figure><a href="images/tab-pull-files.png"><img src="images/tab-pull-files.png" width="1360" height="720" style="max-width:min(100%, 1360px)" loading="lazy" alt="Commenting on a line in Files changed"></a></figure>
+
+<h3 id="issues">Issues</h3>
+<p>Read, open, comment on, edit and close issues. <strong>Start a branch…</strong> makes a branch already named after the issue.</p>
+<figure><a href="images/tab-issues.png"><img src="images/tab-issues.png" width="1360" height="720" style="max-width:min(100%, 1360px)" loading="lazy" alt="The Issues tab"></a></figure>
+
+<h3 id="actions">Actions</h3>
+<p>See your workflow runs with their jobs, steps and logs. The log opens at the first error. Re-run everything or only what failed, or cancel a run. The plus starts a workflow by hand, if it's set up to allow that.</p>
+<figure><a href="images/tab-actions.png"><img src="images/tab-actions.png" width="1360" height="720" style="max-width:min(100%, 1360px)" loading="lazy" alt="A failed workflow run, with its log"></a></figure>
+
+<h3 id="projects">Projects</h3>
+<p>Work with the GitHub project boards linked to the repository. Drag cards between columns, add drafts, issues and pull requests, and click a card to change its fields. The menu on a project lets you edit, copy, unlink, close or delete it, change its fields, and bring back archived items. A board shows its first 500 items.</p>
+<figure><a href="images/tab-projects.png"><img src="images/tab-projects.png" width="1360" height="720" style="max-width:min(100%, 1360px)" loading="lazy" alt="A project board"></a></figure>
+<figure><a href="images/project-card.png"><img src="images/project-card.png" width="720" height="679" style="max-width:min(100%, 576px)" loading="lazy" alt="Changing a card"></a></figure>
+
+<h3 id="wiki">Wiki</h3>
+<p>Read, write, rename and delete pages, with a preview. <strong>History</strong> shows older versions and lets you restore one. On GitHub, you have to make the first page on the website.</p>
+<figure><a href="images/tab-wiki.png"><img src="images/tab-wiki.png" width="1360" height="720" style="max-width:min(100%, 1360px)" loading="lazy" alt="A wiki page"></a></figure>
+<figure><a href="images/wiki-edit.png"><img src="images/wiki-edit.png" width="1360" height="720" style="max-width:min(100%, 1360px)" loading="lazy" alt="Editing a wiki page"></a></figure>
+
+<h3 id="other-tabs">The smaller tabs</h3>
+<ul>
+  <li><strong>Agents:</strong> tasks for GitHub's coding agents. See how they're doing, or start one.</li>
+  <li><strong>Security and quality:</strong> open alerts from GitHub.</li>
+  <li><strong>Insights:</strong> commits, visitors, clones, contributors and languages.</li>
+  <li><strong>Packages:</strong> packages on Forgejo linked to the repository.</li>
+  <li><strong>Activity:</strong> what people have been doing in a Forgejo repository.</li>
+</ul>
+<figure><a href="images/tab-agents.png"><img src="images/tab-agents.png" width="1360" height="420" style="max-width:min(100%, 1360px)" loading="lazy" alt="The Agents tab"></a></figure>
+<figure><a href="images/tab-security.png"><img src="images/tab-security.png" width="1360" height="480" style="max-width:min(100%, 1360px)" loading="lazy" alt="The Security and quality tab"></a></figure>
+<figure><a href="images/tab-insights.png"><img src="images/tab-insights.png" width="1360" height="850" style="max-width:min(100%, 1360px)" loading="lazy" alt="The Insights tab"></a></figure>
+
+<h3 id="repository-settings">Repository settings</h3>
+<p>These change the repository on GitHub or Forgejo for everyone, not just you. You only get this tab if you're an admin of the repository. What's in it depends on the site.</p>
+<figure><a href="images/settings-general.png"><img src="images/settings-general.png" width="1360" height="850" style="max-width:min(100%, 1360px)" loading="lazy" alt="The general settings"></a></figure>
+<div class="table"><table>
+  <tr><th>Section</th><th>What's in it</th></tr>
+  <tr><td>General</td><td>Description, website, topics, default branch, which features are on, and how pull requests get merged.</td></tr>
+  <tr><td>Collaborators</td><td>Who has access, and their role.</td></tr>
+  <tr><td>Branch rules</td><td>Protect branches: needed approvals, checks that must pass, and who can push.</td></tr>
+  <tr><td>Webhooks</td><td>Tell another service when something happens.</td></tr>
+  <tr><td>Deploy keys</td><td>Keys that let a server read, or write to, this one repository.</td></tr>
+  <tr><td>Secrets and variables</td><td>Values for your workflows. You can replace a secret, but not read it back.</td></tr>
+  <tr><td>Danger zone</td><td>Rename, make public or private, transfer, archive or delete the repository.</td></tr>
+</table></div>
+<figure><a href="images/settings-rule.png"><img src="images/settings-rule.png" width="720" height="819" style="max-width:min(100%, 576px)" loading="lazy" alt="Adding a branch rule"></a></figure>
+<figure><a href="images/settings-secrets.png"><img src="images/settings-secrets.png" width="1360" height="480" style="max-width:min(100%, 1360px)" loading="lazy" alt="Secrets and variables"></a></figure>
+<figure><a href="images/settings-danger.png"><img src="images/settings-danger.png" width="1360" height="560" style="max-width:min(100%, 1360px)" loading="lazy" alt="The danger zone"></a></figure>
+<p class="warning">Deleting a repository here deletes it for everyone and can't be undone. The folder on your computer stays.</p>
+</article>
+<nav class="steps" aria-label="Pages"><a class="step" href="git-flow.html"><small>Back</small>Git-Flow</a><a class="step is-next" href="preferences.html"><small>Next</small>Preferences</a></nav>
+</main>
+<script src="guide.js"></script>
+</body>
+</html>

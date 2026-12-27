@@ -1,0 +1,40 @@
+<h1>Graph and history</h1>
+<h3 id="layouts">Compact and expanded</h3>
+<p>Switch in the <strong>View</strong> menu. <strong>Compact</strong> shows your branch and its base. <strong>Expanded</strong> shows every branch, each with its own named column. Hover over a branch to fade the others.</p>
+<!-- picture: graph-compact | The compact graph -->
+<!-- picture: graph-expanded | The expanded graph, with a named column for each branch -->
+<p>Commits in yellow are on the base branch but not on yours yet.</p>
+
+<h3 id="commit-menu">What you can do with a commit</h3>
+<p>Click one to see its files and changes.</p>
+<!-- picture: commit-open | A commit open below the graph -->
+<p>Right-click it for these:</p>
+<div class="table"><table>
+  <tr><th>Menu item</th><th>What it does</th></tr>
+  <tr><td>New Branch Here</td><td>Starts a branch at that commit.</td></tr>
+  <tr><td>Add Tag</td><td>Tags it, usually for a version.</td></tr>
+  <tr><td>Cherry-pick</td><td>Copies it onto your current branch.</td></tr>
+  <tr><td>Revert</td><td>Makes a new commit that undoes it. Safe for pushed commits.</td></tr>
+  <tr><td>Edit History from Here</td><td>Changes that commit and the ones after it. See <a href="#edit-history">Edit history</a>.</td></tr>
+  <tr><td>Compare</td><td>Shows what's different between it and your branch.</td></tr>
+  <tr><td>Bisect from This Good Commit</td><td>Starts hunting for a bad commit. See <a href="#bisect">Bisect</a>.</td></tr>
+  <tr><td>Reset, Keep Changes Staged</td><td>Moves your branch back to it. The later changes stay staged.</td></tr>
+  <tr><td>Reset, Keep Changes Unstaged</td><td>Same, but the changes are unstaged.</td></tr>
+  <tr><td>Reset, Discard Changes</td><td>Moves back and throws away the later changes, plus anything uncommitted.</td></tr>
+</table></div>
+
+<h3 id="search">Find a commit</h3>
+<p>The <strong>Filter commits</strong> box only looks at commits in the graph. <kbd>Ctrl+Shift+H</kbd> searches the whole history by message or commit ID, author, file, or code that was added or removed. Search every branch or just yours. It shows up to 500 matches.</p>
+<!-- picture: search | Searching the whole history -->
+
+<h3 id="file-history">File history and blame</h3>
+<p>Right-click a file. <strong>File History</strong> lists every commit that changed it, even from before it was renamed. <strong>Blame</strong> shows who last changed each line. Click a name to see that commit.</p>
+<!-- picture: file-history | Every commit that changed a file -->
+<!-- picture: blame | Who last changed each line -->
+
+<h3 id="compare">Compare</h3>
+<p><strong>Branch &gt; Compare…</strong> shows the files and commits that differ between any two branches, tags or commits. <strong>All differences</strong> compares them as they are now. <strong>Since they split</strong> leaves out changes that only happened on the first one.</p>
+<!-- picture: compare | Two branches compared -->
+
+<h3 id="signed">Signed commits</h3>
+<p>Signed commits get a small mark. Click the commit and GRM checks the signature. <strong>Verified</strong> means it's good. <strong>Signed, not checked</strong> means your computer doesn't have the key to check it.</p>
