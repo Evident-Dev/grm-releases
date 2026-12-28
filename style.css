@@ -47,8 +47,13 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 .theme-button:hover { border-color: var(--accent); }
 .theme-button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 :root[data-theme="light"] .sun, :root:not([data-theme="light"]) .moon { display: none; }
-.download-button { flex: 1; display: grid; place-items: center; height: 42px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
+.download { position: relative; flex: 1; }
+.download-button { display: grid; place-items: center; height: 42px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 600; cursor: pointer; list-style: none; }
+.download-button::-webkit-details-marker { display: none; }
 .download-button:hover { filter: brightness(1.1); }
+.download-menu { position: absolute; inset: auto 0 calc(100% + 8px); z-index: 1; padding: 6px; border: 1px solid var(--border); border-radius: 8px; background: var(--background); box-shadow: 0 6px 20px rgb(0 0 0 / 25%); }
+.download-menu a { display: block; padding: 9px 12px; border-radius: 6px; color: inherit; font-weight: 600; text-decoration: none; }
+.download-menu a:hover { background: var(--soft); }
 
 main { margin-left: 290px; padding: 40px clamp(20px, 5vw, 72px) 120px; }
 article { max-width: 800px; }
