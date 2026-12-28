@@ -1,6 +1,6 @@
 # GRM
 
-GRM is a free desktop git client. Downloads are on the [Releases page](https://github.com/Evident-Dev/grm-releases/releases), and the [user guide](https://evident-dev.github.io/grm-releases/) covers the rest.
+GRM is a free desktop git client. Download it from the [user guide](https://evident-dev.github.io/grm-releases/), which also covers how to use it.
 
 ## Change the guide
 

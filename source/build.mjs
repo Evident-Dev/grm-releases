@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
-const downloadAddress = 'https://github.com/Evident-Dev/grm-releases/releases';
+// Used until guide.js has looked up the newest release
+const downloadFolder = 'https://github.com/Evident-Dev/grm-releases/releases/download/v0.2.41';
 
 // These show in the contents only while one of them, or the page they belong to, is open
 const tabNames = ['issues', 'pull-requests', 'actions', 'projects', 'wiki', 'repository-settings', 'other-tabs'];
@@ -93,7 +94,13 @@ pages.forEach((page, index) => {
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
     </button>
-    <a class="download-button" href="${downloadAddress}">Download</a>
+    <details class="download" id="download">
+      <summary class="download-button">Download</summary>
+      <div class="download-menu">
+        <a href="${downloadFolder}/GRM-Setup-0.2.41.exe" data-file-ending=".exe">Windows</a>
+        <a href="${downloadFolder}/GRM-0.2.41.AppImage" data-file-ending=".AppImage">Linux</a>
+      </div>
+    </details>
   </div>
 </aside>
 <main>

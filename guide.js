@@ -5,6 +5,23 @@ document.getElementById('theme-button').addEventListener('click', () => {
   try { localStorage.setItem('theme', page.dataset.theme); } catch { /* storage can be turned off */ }
 });
 
+// The Download popup closes after a pick, a click elsewhere or Escape
+const download = document.getElementById('download');
+document.addEventListener('click', event => { if (!event.target.closest('.download-button')) download.open = false; });
+document.addEventListener('keydown', event => { if (event.key === 'Escape') download.open = false; });
+
+// Points the downloads at the newest release
+async function findNewestDownloads() {
+  const response = await fetch('https://api.github.com/repos/Evident-Dev/grm-releases/releases/latest');
+  if (!response.ok) return;
+  const { assets } = await response.json();
+  for (const link of download.querySelectorAll('a')) {
+    const file = assets.find(({ name }) => name.endsWith(link.dataset.fileEnding));
+    if (file) link.href = file.browser_download_url;
+  }
+}
+findNewestDownloads().catch(() => { /* offline, so the links stay as they are */ });
+
 // Marks the heading being read in the contents
 const contents = document.querySelector('.contents');
 const links = [...contents.querySelectorAll('.is-open li a')];
