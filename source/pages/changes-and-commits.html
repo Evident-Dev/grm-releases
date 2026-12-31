@@ -3,12 +3,13 @@
 <p>Staged files go into your next commit. Unstaged ones don't.</p>
 <ul>
   <li><strong>One file:</strong> tick its box.</li>
-  <li><strong>Several files:</strong> click the first, then <kbd>Shift</kbd>+click the last. <kbd>Ctrl</kbd>+click adds or removes one. Then stage, unstage, discard, stash or lock them all together.</li>
+  <li><strong>Several files:</strong> click the first, then <kbd>Shift</kbd>+click the last. <kbd>Ctrl</kbd>+click adds or removes one, and <kbd>Ctrl+A</kbd> selects the whole list. Then stage, unstage, discard, stash or lock them all together.</li>
   <li><strong>One change in a file:</strong> click <strong>Stage this change</strong> above it.</li>
   <li><strong>Only some lines:</strong> click or drag the line numbers, then click <strong>Stage lines</strong> at the top. <kbd>Shift</kbd>+click picks a range, and <kbd>Esc</kbd> clears it.</li>
 </ul>
 <!-- picture: several-files | Three files selected, with a button to stage them together -->
 <!-- picture: lines | Picked lines in a file, with a button to stage only those -->
+<p>Unstaged and staged files scroll separately. Drag the line between them to give one more room. Double-click it to reset it.</p>
 <p>To unstage a change or lines, do the same thing on the staged file. Picking lines doesn't work while whitespace changes are hidden.</p>
 
 <h3 id="letters">What the letters mean</h3>
@@ -26,12 +27,14 @@
 <!-- picture: letters | The letters and what they mean, in the app -->
 
 <h3 id="commit">Committing</h3>
-<p>Write a message, add comments if you need them, and click <strong>Commit</strong>. In either box, <kbd>Ctrl+Enter</kbd> commits and <kbd>Ctrl+Shift+Enter</kbd> commits and pushes.</p>
+<p>Write a message and click <strong>Commit</strong>. <kbd>Enter</kbd> starts a new line, <kbd>Ctrl+Enter</kbd> commits, and <kbd>Ctrl+Shift+Enter</kbd> commits and pushes.</p>
 <!-- picture: commit-form | The commit box -->
 <ul>
   <li><strong>Amend last commit</strong> adds what's staged to your last commit, or just changes its message.</li>
   <li>If your branch has a ticket ID in it, like <code>feature/ht-172-report</code>, GRM starts the message with <code>HT-172</code>. You can turn that off.</li>
-  <li>The count above the box turns a different color past 72 characters. It's only a guide.</li>
+  <li>If your branch isn't on the remote yet, the second button says <strong>Commit and publish</strong>.</li>
+  <li>Drag the line above the message to make the box taller or shorter. Double-click it to reset it.</li>
+  <li>An unfinished message stays when you close GRM.</li>
 </ul>
 
 <h3 id="discard">Discarding</h3>
