@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
 // Used until guide.js has looked up the newest release
-const downloadFolder = 'https://github.com/Evident-Dev/grm-releases/releases/download/v0.2.41';
+const downloadFolder = 'https://github.com/Evident-Dev/grm-releases/releases/download/v0.2.46';
 
 // These show in the contents only while one of them, or the page they belong to, is open
 const tabNames = ['issues', 'pull-requests', 'actions', 'projects', 'wiki', 'repository-settings', 'other-tabs'];
